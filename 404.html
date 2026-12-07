@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+
+<title>Page not found — Rowan Vale</title>
+<meta name="description" content="That page could not be found.">
+<meta name="robots" content="noindex">
+
+<!-- Replace example.com with your own domain before publishing.
+     See docs/DEPLOYMENT.md. -->
+<link rel="canonical" href="https://oyoussif18.github.io/portfolio/404.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rowan Vale">
+<meta property="og:title" content="Page not found — Rowan Vale">
+<meta property="og:description" content="That page could not be found.">
+<meta property="og:url" content="https://oyoussif18.github.io/portfolio/404.html">
+<meta property="og:image" content="https://oyoussif18.github.io/portfolio/assets/img/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rowan Vale — creative developer and interface designer">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/portfolio/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/portfolio/site.webmanifest">
+
+<link rel="preload" href="/portfolio/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Stylesheet order matters: tokens, then base, then components, then pages. -->
+<link rel="stylesheet" href="/portfolio/assets/css/theme.css">
+<link rel="stylesheet" href="/portfolio/assets/css/main.css">
+<link rel="stylesheet" href="/portfolio/assets/css/components.css">
+<link rel="stylesheet" href="/portfolio/assets/css/pages.css">
+
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Custom cursor: a hairline reticle. Only activates on a fine pointer — see
+     main.js, which adds .has-cursor to <html> after confirming one exists. -->
+<div class="cursor" data-cursor aria-hidden="true">
+  <div class="cursor__ring"></div>
+  <div class="cursor__dot"></div>
+  <svg class="cursor__label" viewBox="0 0 88 16" aria-hidden="true" focusable="false"><text x="44" y="11" text-anchor="middle"></text></svg>
+</div>
+
+<!-- Desktop navigation: a vertical instrument scale. Appears at 1040px and up.
+     Links are rendered by content.js from the nav array in site.config.js, so
+     adding a page means editing that array and nothing else. -->
+<aside class="rail" data-rail>
+  <a class="rail__brand" href="index.html" aria-label="Rowan Vale — home" data-to-top-target>
+    <span>R</span><span>V</span>
+  </a>
+  <div class="rail__track" aria-hidden="true">
+    <span class="rail__fill" data-rail-fill></span>
+  </div>
+  <nav class="rail__nav" aria-label="Sections">
+    <ul data-site="nav-rail">
+      <li><a href="index.html#work" data-rail-link="work"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Work</span></a></li>
+      <li><a href="index.html#approach" data-rail-link="approach"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Approach</span></a></li>
+      <li><a href="about.html" data-rail-link="about"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Studio</span></a></li>
+      <li><a href="contact.html" data-rail-link="contact"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Contact</span></a></li>
+    </ul>
+  </nav>
+  <p class="rail__depth" aria-hidden="true"><span data-rail-depth>00</span><i>%</i></p>
+</aside>
+
+<!-- Mobile navigation. Replaces the rail below 1040px.
+     The wordmark sits in --ink with a text shadow so it stays readable against
+     bright content scrolling underneath it. -->
+<nav class="nav-mobile" aria-label="Primary">
+  <a class="nav-mobile__brand" href="index.html">
+    <span data-site="name">Rowan Vale</span>
+    <i>Studio</i>
+  </a>
+  <button class="nav-mobile__trigger" data-index-open aria-expanded="false" aria-controls="index-sheet">
+    <span class="nav-mobile__bars" aria-hidden="true"><i></i><i></i></span>
+    <span>Index</span>
+  </button>
+</nav>
+
+<div class="index-sheet" id="index-sheet" data-index-sheet hidden>
+  <div class="index-sheet__scrim" data-index-scrim></div>
+  <nav class="index-sheet__panel" aria-label="Sections">
+    <p class="index-sheet__kicker">Index</p>
+    <ul data-site="nav-sheet">
+      <li><a href="index.html#work"><span class="index-sheet__num">01</span><span class="index-sheet__name">Work</span></a></li>
+      <li><a href="index.html#approach"><span class="index-sheet__num">02</span><span class="index-sheet__name">Approach</span></a></li>
+      <li><a href="about.html"><span class="index-sheet__num">03</span><span class="index-sheet__name">Studio</span></a></li>
+      <li><a href="contact.html"><span class="index-sheet__num">04</span><span class="index-sheet__name">Contact</span></a></li>
+    </ul>
+    <div class="index-sheet__foot">
+      <p><b data-site="name">Rowan Vale</b></p>
+      <p>Creative developer &amp; interface designer</p>
+      <p><a href="mailto:hello@rowanvale.example">hello@rowanvale.example</a></p>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+  <section class="wrap">
+    <div class="notfound">
+      <p class="notfound__code" aria-hidden="true">404</p>
+      <h1 class="notfound__title" data-split>That page is<br>not here</h1>
+      <p class="notfound__note">
+        The link may be out of date, or the page may have moved. The work is
+        still where you left it.
+      </p>
+      <div class="notfound__actions">
+        <a class="btn btn--solid" href="index.html" data-cursor-label="Home">Back to home</a>
+        <a class="btn btn--ghost" href="index.html#work" data-cursor-label="See">See the work</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand" data-site="name">Rowan Vale</p>
+        <p class="footer__note" data-site="footer-note">
+          Independent designer and developer, working with small teams on
+          interfaces that have to feel considered.
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-pages-0">
+        <p class="footer__heading" id="footer-pages-0">Pages</p>
+        <ul class="footer__list" data-site="nav-footer">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list" data-site="social-list" data-social-variant="inline">
+          <li><a href="https://github.com/your-handle" rel="me noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Demo-content notice. Hidden automatically when showDemoNotice is set to
+         false in site.config.js. Keep it visible until every project, client and
+         testimonial is genuinely yours. -->
+    <div class="demo-notice" data-demo-notice style="margin-top:32px">
+      <span aria-hidden="true">◆</span>
+      <p>
+        <b>Demo content.</b> The person, projects, clients and testimonials in
+        this template are fictional, written to show what it can do. Replace
+        them with your own before publishing.
+      </p>
+    </div>
+
+    <div class="footer__bottom">
+      <p data-site="copyright">© 2026 Rowan Vale. All rights reserved.</p>
+      <p class="footer__legal">
+        <span data-site="location">Lisbon, Portugal</span>
+        <a href="mailto:hello@rowanvale.example" data-site="email-link">hello@rowanvale.example</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" data-to-top aria-label="Back to top of page">↑</button>
+
+<!-- site.config.js first: it defines the shared identity values.
+     content.js reads that config and writes it into the page.
+     main.js is behaviour — cursor, field, navigation, filters. -->
+<script src="/portfolio/assets/js/site.config.js" defer></script>
+<script src="/portfolio/assets/js/content.js" defer></script>
+<script src="/portfolio/assets/js/main.js" defer></script>
+</body>
+</html>

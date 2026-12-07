@@ -1,0 +1,875 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   NOCTURNE — pages.css
+   ─────────────────────────────────────────────────────────────────────────
+   Layouts that only apply to one page type.
+
+     01 · Page header (shared by about / contact / 404)
+     02 · About page
+     03 · Contact page
+     04 · Case study
+     05 · 404
+     06 · Responsive refinements (final pass)
+
+   Loaded last so page styles can override component styles cleanly.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══ 01 · PAGE HEADER ═══════════════════════════════════════════════════
+   The banner that opens every inner page. Short, quiet, and consistent — the
+   hero on the home page is the statement; an inner page just needs to say
+   where you are.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.page-head {
+  position: relative;
+  padding-top: calc(var(--nav-h) + clamp(56px, 10vh, 108px));
+  padding-bottom: clamp(40px, 6vw, 72px);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (min-width: 1040px) {
+  .page-head { padding-top: clamp(72px, 11vh, 132px); }
+}
+
+.page-head__title {
+  margin-top: var(--space-sm);
+  font-size: var(--fs-h1, var(--fs-h2));
+  font-size: clamp(2.25rem, 5.6vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.page-head__lede {
+  margin-top: var(--space-md);
+  max-width: 52ch;
+  font-size: var(--fs-lead);
+  line-height: 1.44;
+  letter-spacing: var(--track-snug);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The page number in the top-right — an editorial signal that this is one
+   page of several. */
+.page-head__idx {
+  position: absolute;
+  top: calc(var(--nav-h) + clamp(56px, 10vh, 108px));
+  right: var(--gutter);
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label-wide);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+@media (min-width: 1040px) {
+  .page-head__idx { top: clamp(72px, 11vh, 132px); }
+}
+@media (max-width: 720px) {
+  /* Too little room next to a large title — move it inline. */
+  .page-head__idx { position: static; display: block; margin-top: var(--space-md); }
+}
+
+
+/* ═══ 02 · ABOUT PAGE ════════════════════════════════════════════════════ */
+
+/* ── Biography ───────────────────────────────────────────────────────────── */
+
+.about-bio { max-width: var(--prose-w); }
+
+.about-bio__lead {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.34;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* ── Skill groups ────────────────────────────────────────────────────────── */
+
+.skill-group + .skill-group { margin-top: var(--space-lg); }
+
+.skill-group__title {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--line);
+  font: 500 var(--fs-micro)/1.4 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* Each skill is a term with a one-line description of what it is actually
+   used for here. Never a percentage. */
+.skill {
+  display: grid;
+  gap: 4px 24px;
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 720px) {
+  .skill { grid-template-columns: 168px minmax(0, 1fr); align-items: baseline; }
+}
+
+.skill__name {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  letter-spacing: var(--track-ui);
+  color: var(--ink);
+}
+.skill__use {
+  font-size: var(--fs-small);
+  line-height: 1.56;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ── Experience timeline ─────────────────────────────────────────────────── */
+
+.timeline { border-top: 1px solid var(--line); }
+
+.tl-item {
+  display: grid;
+  gap: 8px 24px;
+  padding-block: clamp(22px, 2.8vw, 34px);
+  border-bottom: 1px solid var(--line);
+}
+/* Shifted with a transform rather than padding, for the same reason as
+   .cap: padding would come out of the content box and re-wrap the description
+   on hover. See the note in components.css §05. */
+.tl-item > * {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.tl-item:hover > *,
+.tl-item:focus-within > * { transform: translateX(12px); }
+
+@media (min-width: 820px) {
+  .tl-item { grid-template-columns: 148px minmax(0, 1fr); align-items: start; }
+}
+
+.tl-item__period {
+  font: 400 var(--fs-meta)/1.7 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.tl-item:hover .tl-item__period { color: var(--accent); }
+
+.tl-item__role {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+.tl-item__org {
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+.tl-item__desc {
+  margin-top: 8px;
+  max-width: 56ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ── Philosophy ──────────────────────────────────────────────────────────── */
+
+.philosophy {
+  border-top: 1px solid var(--line);
+}
+.philosophy li {
+  display: grid;
+  gap: 6px 24px;
+  padding-block: clamp(22px, 2.8vw, 32px);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 820px) {
+  .philosophy li { grid-template-columns: 48px minmax(0, 1fr); align-items: start; }
+}
+.philosophy__idx {
+  font: 400 var(--fs-micro)/1.8 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+}
+.philosophy h3 {
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+.philosophy p {
+  margin-top: 8px;
+  max-width: 56ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ── Tool / technology grid ──────────────────────────────────────────────── */
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li {
+  padding: 8px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.028);
+  font: 400 var(--fs-meta)/1.3 var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  transition: color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.tools li:hover { color: var(--accent); border-color: var(--accent-edge); }
+
+
+/* ═══ 03 · CONTACT PAGE ═══════════════════════════════════════════════════
+   One direction: the ask, then the form, then the alternatives.
+
+   The form is the LARGER column and comes first in the DOM, so it is what a
+   visitor meets first on a phone and what occupies the majority of the
+   viewport on a desktop. The secondary routes sit beside it rather than above
+   it — they are genuinely secondary, and putting them above the form is what
+   made the previous version hard to parse.
+
+   The asymmetry is deliberate. A 50/50 split says "these are equally likely";
+   this page is not equally likely to be used. */
+.contact-grid { display: grid; gap: clamp(44px, 5vw, 72px); }
+
+@media (min-width: 940px) {
+  .contact-grid {
+    /* 1.15fr vs 0.85fr — the form gets the larger share without the secondary
+       column feeling cramped. */
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(56px, 6vw, 104px);
+    align-items: start;
+  }
+}
+
+.contact-form__title {
+  margin: var(--space-md) 0 var(--space-lg);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+
+.contact-block__title {
+  margin-bottom: var(--space-md);
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* ── The availability panel ───────────────────────────────────────────────
+   One line, not a card of facts. On the contact page the visitor has already
+   read "I read everything and reply within a couple of days", so repeating it
+   as a metadata table told them nothing new. What is left is the single
+   answer they cannot infer: whether there is capacity.
+
+   It stays as a bordered panel because it is the one piece of live state on
+   the page, and the border is what marks it as status rather than content. */
+.availability {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  padding: 14px var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-raised);
+}
+
+/* ── The direct routes: email, and social ────────────────────────────────── */
+
+.routes { border-top: 1px solid var(--line); }
+
+/* ── Direct contact routes ─────────────────────────────────────────────────
+   ONE GRID, ONE LEVEL.
+
+   This previously declared `grid-template-areas` on `.route` while the cells
+   lived inside the `<a>` that wraps them. The areas therefore applied to a
+   single anonymous child — the link — and every cell inside it auto-placed into
+   the first column, 40px wide. An email address in a 40px column wraps to six
+   lines: "hello / rowa / nvale / .exam / ple". That is what the contact page
+   looked like, and no amount of `overflow-wrap` could fix it, because the
+   problem was the column width, not the word breaking.
+
+   The fix is to put the grid where the cells actually are: on the `<a>`.
+   `.route` is now just a list row with a rule. */
+.route {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+/* The last row must close the list, or its rule floats free below. */
+.route:last-child { border-bottom: 0; }
+
+.route > a {
+  display: grid;
+  gap: 3px 22px;
+  padding-block: clamp(18px, 2.2vw, 26px);
+}
+
+.route > a > * {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.route:hover > a > *,
+.route:focus-within > a > * { transform: translateX(10px); }
+
+/* A small accent rule that grows on hover, positioned against the row rather
+   than the link, so it does not move with the text. */
+.route::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.route:hover::before,
+.route:focus-within::before { transform: scaleY(1); }
+
+.route__num {
+  font: 400 var(--fs-micro)/1.6 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+}
+.route:hover .route__num { color: var(--accent); }
+
+.route__name {
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.route:hover .route__name { color: var(--accent); }
+
+/* The value — an email address or a handle.
+
+   `min-width: 0` is load-bearing on a grid item: without it the automatic
+   minimum size is the item's content width, so a long address forces the
+   column wider than its share and the row stops wrapping predictably.
+
+   `overflow-wrap: anywhere` then lets it break only if it genuinely has to —
+   normally at the @ — instead of overflowing or forcing a column resize. */
+.route__handle {
+  min-width: 0;
+  font: 400 var(--fs-meta)/1.5 var(--font-mono);
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: none;
+}
+
+.route__desc {
+  min-width: 0;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.route__arrow {
+  color: var(--ink-4);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.route:hover .route__arrow { color: var(--accent); }
+
+/* ── The two-column row ────────────────────────────────────────────────────
+   Driven by a CONTAINER QUERY, not a media query.
+
+   The route component is used in two very different widths: the full page and
+   the contact page's narrow secondary column (~420px). A media query would
+   give both of them the same layout, which is how an email address ended up
+   wrapping to two lines in a 138px column — the four-column arrangement was
+   being applied to a container far too narrow to hold it.
+
+   A container query asks the right question: how much room does THIS list
+   have? The same component is then correct wherever it is dropped in.
+
+   Columns are `minmax(0, …)` rather than plain fr, for the same reason as
+   min-width:0 above. A `1fr` track has an automatic minimum of its content,
+   so one long word can widen the row and push the handle column into wrapping.
+   `minmax(0, 1fr)` removes that floor. */
+.routes {
+  container-type: inline-size;
+  container-name: routes;
+}
+
+@container routes (min-width: 560px) {
+  .route > a {
+    grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.25fr) 20px;
+    grid-template-areas:
+      "num  name    desc  arrow"
+      "num  handle  desc  arrow";
+    align-items: center;
+    column-gap: 20px;
+  }
+  .route__num    { grid-area: num; }
+  .route__name   { grid-area: name; }
+  .route__handle { grid-area: handle; }
+  .route__desc   { grid-area: desc; }
+  .route__arrow  { grid-area: arrow; justify-self: end; align-self: center; }
+
+  /* The arrow slides with the rest of the row rather than sitting still while
+     everything else shifts 10px. */
+  .route > a > .route__arrow,
+  .route:hover > a > .route__arrow,
+  .route:focus-within > a > .route__arrow { transform: translateX(16px); }
+}
+
+/* ── Narrow container: name and value stacked, description below ──────────
+   The area map has FOUR named areas, matching the four cells — `main` is not
+   a real cell, so assigning `grid-area: name` to an element whose area does
+   not exist makes the browser fall back to auto-placement, and the name then
+   lands on top of the handle. Declaring `main` and then also naming `name`
+   and `handle` is contradictory; the correct map names the actual cells. */
+@container routes (max-width: 559px) {
+  .route > a {
+    grid-template-columns: 30px minmax(0, 1fr) 18px;
+    grid-template-areas:
+      "num  name   arrow"
+      "num  handle arrow"
+      "desc desc  desc";
+    column-gap: 16px;
+    row-gap: 2px;
+  }
+  .route__num {
+    grid-area: num;
+    align-self: center;
+  }
+  .route__name {
+    grid-area: name;
+    align-self: end;
+  }
+  .route__handle {
+    grid-area: handle;
+    align-self: start;
+  }
+  .route__desc {
+    grid-area: desc;
+    margin-top: 6px;
+  }
+  .route__arrow {
+    grid-area: arrow;
+    justify-self: end;
+    align-self: center;
+  }
+
+  /* The arrow sits in its own column here, so it takes the same 10px shift as
+     everything else rather than the extra 6px used in the wide layout. */
+  .route > a > .route__arrow,
+  .route:hover > a > .route__arrow,
+  .route:focus-within > a > .route__arrow { transform: translateX(10px); }
+}
+
+
+/* ═══ 04 · CASE STUDY ═════════════════════════════════════════════════════
+   The page that has to justify the price. Editorial: full-bleed figures,
+   generous measure for prose, and metadata presented as a colophon.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.case { position: relative; }
+
+/* ── Hero ────────────────────────────────────────────────────────────────── */
+
+.case-hero { padding-bottom: clamp(36px, 5vw, 64px); }
+
+.case-hero__title {
+  margin-top: var(--space-sm);
+  font-size: clamp(2.25rem, 6.2vw, 5rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.case-hero__summary {
+  margin-top: var(--space-md);
+  max-width: 54ch;
+  font-size: var(--fs-lead);
+  line-height: 1.44;
+  letter-spacing: var(--track-snug);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The colophon: a four-column metadata table under the hero. */
+.case-meta {
+  display: grid;
+  gap: var(--space-md) var(--space-lg);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 560px) {
+  .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 940px) {
+  .case-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ── Figures ─────────────────────────────────────────────────────────────── */
+
+/* Full-bleed banner. Breaks out of the content column so an image reads at
+   the full width of the viewport — the single biggest contributor to a page
+   feeling like a designed publication rather than a blog post. */
+.figure-full {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding-block: clamp(40px, 6vw, 80px);
+}
+.figure-full img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line);
+}
+.figure-full figcaption {
+  max-width: var(--content-w);
+  margin: var(--space-sm) auto 0;
+  padding-inline: var(--gutter);
+  font: 400 var(--fs-meta)/1.5 var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-4);
+  text-wrap: pretty;
+}
+
+/* Contained figure, for detail crops that need to stay small. */
+.figure-inline {
+  margin-block: clamp(28px, 3.6vw, 48px);
+}
+.figure-inline img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line);
+}
+.figure-inline figcaption {
+  margin-top: var(--space-sm);
+  font: 400 var(--fs-meta)/1.5 var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-4);
+}
+
+/* A side-by-side pair — the standard "before/after" or "two states" figure. */
+.figure-pair { display: grid; gap: var(--space-md); }
+@media (min-width: 760px) {
+  .figure-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ── Prose sections ──────────────────────────────────────────────────────── */
+
+.case-section { padding-block: clamp(36px, 5vw, 64px); }
+.case-section + .case-section { border-top: 1px solid var(--line); }
+
+.case-section__title {
+  margin-bottom: var(--space-md);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+
+/* ── Technologies ────────────────────────────────────────────────────────── */
+
+.tech-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ── Outcomes ────────────────────────────────────────────────────────────── */
+
+.outcomes { display: grid; gap: var(--space-md); }
+@media (min-width: 700px) {
+  .outcomes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.outcome {
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--bg-raised);
+}
+.outcome__k {
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.outcome__v {
+  margin-top: var(--space-xs);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+.outcome__note {
+  margin-top: var(--space-xs);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* ── Next project ────────────────────────────────────────────────────────── */
+
+.case-next {
+  position: relative;
+  display: block;          /* it is an <a>: keep it block so the span
+                              children can stack without inheriting inline */
+  padding-block: clamp(48px, 7vw, 96px);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  overflow: hidden;
+  transition: background-color var(--dur-slow) var(--ease-out);
+}
+.case-next:hover { background: var(--bg-raised); }
+
+.case-next__kicker {
+  /* The spans below an <a> default to inline, which makes them run together on
+     one line and collide. Each is an explicit block so the three lines stack. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: var(--space-sm);
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label-wide);
+  text-transform: uppercase;
+  color: var(--ink-4);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.case-next__kicker i { width: 26px; height: 1px; background: var(--line-3); }
+.case-next:hover .case-next__kicker { color: var(--accent); }
+
+.case-next__title {
+  display: block;
+  font-size: clamp(2rem, 5.4vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  transition: color var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.case-next:hover .case-next__title { color: var(--accent); transform: scale(1.015); }
+
+.case-next__cat {
+  display: block;
+  margin-top: var(--space-xs);
+  font: 400 var(--fs-meta)/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+/* The whole block is one link — the ::after gives it a full-bleed hit area. */
+.case-next::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+
+/* ═══ 05 · 404 ════════════════════════════════════════════════════════════ */
+
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 72svh;
+  padding-top: var(--nav-h);
+}
+
+.notfound__code {
+  font-size: clamp(4rem, 18vw, 11rem);
+  font-weight: 300;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-3);
+}
+
+.notfound__title {
+  margin-top: var(--space-md);
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: var(--track-tight);
+  color: var(--ink);
+}
+.notfound__note {
+  margin-top: var(--space-sm);
+  max-width: 46ch;
+  color: var(--ink-3);
+}
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: var(--space-lg);
+}
+
+
+/* ═══ 06 · RESPONSIVE REFINEMENTS ══════════════════════════════════════════
+   A final pass, breakpoint by breakpoint, targeting the things that
+   specifically break on small screens: long words, large type that cannot
+   shrink, absolutely-positioned chrome, and hover states on touch.
+
+   Breakpoints covered: 320, 375, 390, 430, 620, 768, 820, 940, 1040, 1280, 1440, 1920.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── ≤ 640px · Large phones and below ────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Long identifiers (handles, package names, URLs) must wrap, not overflow. */
+  .route__handle,
+  .kv__v,
+  .card__desc,
+  .footer__note { overflow-wrap: anywhere; }
+
+  /* Hover-only affordances do nothing on touch. Cancel the hover shift so a
+     tap does not leave the row visually stuck in its hovered position. */
+  .cap:hover > *,
+  .route:hover > *,
+  .tl-item:hover > *,
+  .cap:focus-within > *,
+  .route:focus-within > *,
+  .tl-item:focus-within > * { transform: none; }
+
+  /* Hide the scroll cue — vertical space is scarce and the gesture is
+     understood already. */
+  .scroll-cue { display: none; }
+
+  /* The hero becomes a top-weighted stack: content first, then the field fills
+     the remaining space. The min-height is capped so an uncapped 100svh plus
+     top-aligned content leaves a dead half-screen below the buttons. */
+  .hero {
+    justify-content: flex-start;
+    min-height: min(100svh, 800px);
+    padding-top: calc(var(--nav-h) + clamp(28px, 7vh, 60px));
+    padding-bottom: clamp(48px, 9vh, 84px);
+  }
+  .hero__foot {
+    position: static;
+    margin-top: clamp(32px, 7vh, 56px);
+    justify-content: flex-start;
+  }
+  .vignette {
+    background:
+      radial-gradient(140% 58% at 50% 22%, transparent 26%, rgba(8, 8, 10, 0.5) 100%),
+      linear-gradient(to bottom, rgba(8, 8, 10, 0.68) 0%, transparent 15%, transparent 56%, rgba(8, 8, 10, 0.9) 100%);
+  }
+}
+
+/* ── ≤ 480px · The narrowest target (iPhone SE, Galaxy S8 at 320) ─────────── */
+@media (max-width: 480px) {
+  /* At this width the rail is long gone and the mobile bar is the only chrome.
+     Tighten its padding so the brand and trigger never collide. */
+  .nav-mobile { padding-inline: 16px; }
+  .nav-mobile__brand { font-size: 14px; }
+  .nav-mobile__trigger { padding: 8px 12px; }
+
+  /* Two full-width buttons read better than two half-width ones that could
+     break mid-word. */
+  .btn-actions { flex-direction: column; align-items: stretch; }
+  .btn-actions .btn { width: 100%; }
+
+  .hero__wordmark { letter-spacing: -0.035em; }
+  .hero__role { max-width: 26ch; }
+
+  .card__body { padding-top: var(--space-sm); }
+
+  /* The case-study colophon drops to one column. */
+  .case-meta { grid-template-columns: 1fr; gap: var(--space-sm); }
+
+  .section-head--center .note { text-align: left; }
+}
+
+/* ── ≤ 380px · The absolute floor ────────────────────────────────────────── */
+@media (max-width: 380px) {
+  :root { --gutter: 16px; }
+
+  .hero__wordmark { font-size: clamp(2rem, 11vw, 2.5rem); }
+  .quote figcaption { gap: 8px; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── 641px – 819px · Large phone / small tablet portrait ─────────────────── */
+@media (min-width: 641px) and (max-width: 819px) {
+  /* The work grid is still one column here; give the lead project a
+     less extreme banner ratio so it does not dominate the fold. */
+  .card--wide .card__media { aspect-ratio: var(--ratio-card); }
+}
+
+/* ── 821px – 1039px · Tablet landscape / small laptop ────────────────────── */
+/* The rail appears at 1040px. Below it the mobile bar owns the top edge, so
+   the hero needs extra top padding to clear it. */
+@media (min-width: 641px) and (max-width: 1039px) {
+  .hero { padding-top: calc(var(--nav-h) + clamp(40px, 8vh, 80px)); }
+  .page-head { padding-top: calc(var(--nav-h) + clamp(48px, 9vh, 96px)); }
+}
+
+/* ── ≥ 1040px · Desktop ──────────────────────────────────────────────────── */
+@media (min-width: 1040px) {
+  /* The rail occupies the left column, so content should sit slightly right of
+     the raw gutter to align with the rail's optical edge. */
+  .wrap { padding-inline: calc(var(--gutter) + 8px) var(--gutter); }
+  .section + .section::before { inset-inline: var(--gutter) 0; }
+  .hero { padding-inline: calc(var(--gutter) + 8px) var(--gutter); }
+  .hero__foot { left: calc(var(--gutter) + 8px); right: var(--gutter); }
+  .figure-full figcaption { padding-inline: calc(var(--gutter) + 8px); }
+}
+
+/* ── ≥ 1600px · Large displays ────────────────────────────────────────────── */
+/* Cap the measure rather than letting lines run long. A 90-character line is
+   the fastest way to make a premium layout look unfinished. */
+@media (min-width: 1600px) {
+  .hero__inner { max-width: 1120px; }
+  .hero__sub { max-width: 48ch; }
+}
+
+/* ── Landscape phones ────────────────────────────────────────────────────── */
+/* Short and wide: the hero's min-height would push the CTAs off-screen. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: auto; padding-block: clamp(56px, 14vh, 88px); }
+  .hero__foot { position: static; margin-top: var(--space-lg); }
+}
+
+/* ── Touch devices ───────────────────────────────────────────────────────── */
+/* No hover reveals on touch — the card still needs its title, category and
+   description visible without any interaction. */
+@media (hover: none) {
+  .card:hover .card__img { transform: none; }
+  .cap:hover > *,
+  .route:hover > *,
+  .tl-item:hover > * { transform: none; }
+  /* The wipe bar is a hover affordance; show it statically so the card still
+     reads as interactive. */
+  .card__wipe { transform: scaleX(1); opacity: 0.4; }
+}
+
+/* ── Very short viewports (keyboard open on mobile) ───────────────────────── */
+@media (max-height: 420px) {
+  .index-sheet__panel { padding-top: var(--space-md); }
+}

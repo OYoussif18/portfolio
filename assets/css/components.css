@@ -1,0 +1,1130 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   NOCTURNE — components.css
+   ─────────────────────────────────────────────────────────────────────────
+   The reusable sections of the site. Each block is self-contained and
+   documented, so you can reorder sections, delete sections you do not need,
+   or copy one section onto another page without touching anything else.
+
+     01 · Interactive field (the canvas lattice)
+     02 · Hero
+     03 · Client marquee
+     04 · Work grid & project cards
+     05 · Capabilities
+     06 · Approach (process)
+     07 · Testimonials
+     08 · Contact CTA band
+     09 · Footer
+     10 · Form (contact page)
+
+   All values are tokens from theme.css.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══ 01 · INTERACTIVE FIELD ═════════════════════════════════════════════
+   The connected-node field. A 2D canvas, not WebGL: it composites in software
+   but costs almost nothing, survives low-end hardware, and needs no fallback
+   shader. main.js drives it, capping itself at --field-fps and pausing
+   entirely when scrolled out of view or when the tab is hidden.
+
+   Without JavaScript this canvas is simply empty — the hero still reads
+   perfectly on its own. The texture layer beneath it is pure CSS.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Film grain. Breaks up the banding that large near-black gradients produce
+   on 8-bit displays. Inlined SVG turbulence — no request. */
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+}
+
+/* Vignette. Seats the type without erasing the field. Wide and low-contrast
+   so the middle of the frame stays open. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(128% 90% at 50% 44%, transparent 44%, rgba(8, 8, 10, 0.42) 100%),
+    linear-gradient(to bottom, rgba(8, 8, 10, 0.58) 0%, transparent 18%, transparent 68%, rgba(8, 8, 10, 0.8) 100%);
+}
+
+
+/* ═══ 02 · HERO ═══════════════════════════════════════════════════════════
+   The first viewport. One job: say who this is and what they do, in under a
+   second, without the visitor reading anything at all.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: calc(var(--nav-h) + 40px) var(--gutter) clamp(28px, 5vh, 44px);
+  overflow: hidden;
+}
+
+@media (min-width: 1040px) {
+  .hero { padding-top: clamp(80px, 12vh, 140px); }
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.hero__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: clamp(22px, 3.4vh, 34px);
+}
+
+/* The wordmark. A warm metallic gradient, applied to each CHARACTER rather
+   than to the wordmark element.
+
+   WHY PER-CHARACTER
+   The gradient has to live on the element that gets transformed. If the
+   gradient sits on the wrapper and any descendant carries a `transform`, the
+   descendant's paint escapes the wrapper's clip context and the text renders
+   completely invisible. Putting the gradient on `.ch` — the element that is
+   actually animated — keeps the clip and the transform in the same paint
+   context.
+
+   Verified behaviour: wrapper gradient + child transform = invisible text.
+   Per-character gradient + child transform = correct.
+
+   The gradient is a warm neutral ramp (R > G > B) rather than a cool grey, so
+   the type sits on the same warm near-black as the page and picks up a trace
+   of the accent in its highlights. The top stop is a soft off-white, never
+   pure white, so it reads as premium rather than blown out. */
+.hero__wordmark {
+  display: block;
+  font-size: var(--fs-wordmark);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: var(--track-tight);
+  margin-left: -0.04em;   /* optical: pull the first glyph back to the margin */
+}
+
+.hero__wordmark .ch {
+  background: linear-gradient(176deg,
+    #f2ede5 4%,
+    #dbd5cc 34%,
+    #b5aea4 62%,
+    #8d867d 86%,
+    #706a64 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__role {
+  margin-top: clamp(18px, 2.6vh, 28px);
+  max-width: 34ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.4375rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero__sub {
+  margin-top: var(--space-sm);
+  max-width: 46ch;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.btn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(28px, 4vh, 44px);
+}
+
+/* Bottom strip: an ambient hint on the left, a scroll cue on the right.
+   Absolutely positioned on desktop, in-flow on mobile (see section 14). */
+.hero__foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(22px, 3.4vh, 34px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Only shown when a fine pointer is actually in play — see main.js. */
+.scroll-hint {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  font: 400 10px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-reveal) var(--ease-out) 1.4s, transform var(--dur-reveal) var(--ease-out) 1.4s;
+}
+.scroll-hint.is-in { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .scroll-hint { display: flex; }
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.scroll-cue span {
+  font: 400 9px/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+/* A hairline with a travelling light. */
+.scroll-cue__line {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  background: var(--line-2);
+  overflow: hidden;
+}
+.scroll-cue__line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 13px;
+  background: var(--accent);
+  animation: cue-travel 2.3s var(--ease-inout) infinite;
+}
+@keyframes cue-travel {
+  0%   { top: -13px; opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { top: 44px; opacity: 0; }
+}
+
+
+/* ═══ 03 · CLIENT MARQUEE ═════════════════════════════════════════════════
+   A slow, single-direction strip. The text is duplicated once and the copy is
+   aria-hidden, so a screen reader hears the list once rather than twice.
+
+   It scrolls via a CSS transform on a track that is twice the content width.
+   Not an animation "for its own sake" — a logo strip is the one place on a
+   portfolio where lateral motion is conventional and expected.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: clamp(18px, 2.4vw, 26px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+  padding-right: clamp(36px, 5vw, 76px);
+}
+
+.marquee__item {
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink-4);
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.marquee__item:hover { color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  /* Without the loop, show the single real group and let it wrap. */
+  .marquee__group[aria-hidden="true"] { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee__track { width: auto; flex-wrap: wrap; gap: 8px clamp(24px, 4vw, 48px); }
+}
+[data-motion="off"] .marquee__track { animation: none; }
+[data-motion="off"] .marquee__group[aria-hidden="true"] { display: none; }
+[data-motion="off"] .marquee { -webkit-mask-image: none; mask-image: none; }
+[data-motion="off"] .marquee__track { width: auto; flex-wrap: wrap; gap: 8px clamp(24px, 4vw, 48px); }
+
+
+/* ═══ 04 · WORK GRID & PROJECT CARDS ══════════════════════════════════════
+   The centre of a portfolio template, so the most carefully tuned part.
+
+   Structure is deliberately unequal: a full-width lead project followed by
+   two-column rows. A uniform three-up grid is what makes a portfolio look
+   like a category listing; the asymmetry gives one project editorial weight.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.work-grid {
+  display: grid;
+  gap: clamp(48px, 6vw, 88px);
+}
+
+/* Lead project — full width. */
+.work-grid > .card--wide { grid-column: 1 / -1; }
+
+@media (min-width: 820px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd number of regular cards leaves the last one alone in a row. Let it
+     span the grid instead of showing an empty column. */
+  .work-grid > .card:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .work-grid > .card:last-child:nth-child(even) .card__media { aspect-ratio: var(--ratio-wide); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The image frame. Fixed aspect ratio prevents layout shift before images
+   load and keeps the grid rows aligned. */
+.card__media {
+  position: relative;
+  aspect-ratio: var(--ratio-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--bg-panel);
+}
+
+.card--wide .card__media { aspect-ratio: var(--ratio-wide); }
+@media (min-width: 820px) and (max-width: 1100px) {
+  .card--wide .card__media,
+  .work-grid > .card:last-child:nth-child(even) .card__media { aspect-ratio: var(--ratio-card); }
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* A slow scale on hover. 1.04, not 1.1 — a large zoom reads as a template
+     gimmick rather than as considered motion. */
+  transform: scale(1.001);
+  transition:
+    transform 900ms var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+.card:hover .card__img { transform: scale(1.045); }
+
+/* A hairline that draws itself around the frame on hover. */
+.card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid var(--accent-edge);
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+}
+.card:hover .card__media::after { opacity: 1; }
+
+/* Index number, top-left over the media. */
+.card__index {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 2;
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label);
+  color: var(--ink-3);
+}
+
+/* Category pill, top-right over the media. */
+.card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font: 500 9.5px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* A hairline accent bar that wipes across the bottom of the frame on hover. */
+.card__wipe {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.card:hover .card__wipe { transform: scaleX(1); }
+
+/* Text block below the media. */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: var(--space-md);
+}
+
+.card__title {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.card:hover .card__title { color: var(--accent); }
+
+.card__desc {
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.58;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* The "view" affordance — an arrow that slides right. */
+.card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 var(--fs-meta)/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.card__cta::after {
+  content: "→";
+  color: currentColor;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.card:hover .card__cta { color: var(--accent); }
+.card:hover .card__cta::after { transform: translateX(4px); }
+
+/* Stretches the link's hit area over the whole card, so the entire thumbnail
+   is clickable while the accessible name stays the title + description. */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* A card with no destination behind it.
+
+   Some projects in the Work section are shown without a case study. Those cards
+   must not LOOK clickable, because a hover zoom and a wipe animation are a
+   promise of a destination — and a promise the card cannot keep is worse than
+   no affordance at all. The title stays a heading; the whole card simply is
+   not a target.
+
+   The image and hairline still respond very slightly, so the grid does not read
+   as a set of inert boxes, but nothing expands and nothing invites a click. */
+.card--static { cursor: default; }
+
+.card--static .card__img { transform: none; }
+.card--static:hover .card__img { transform: none; }
+
+.card--static .card__media::after { opacity: 0; }
+.card--static:hover .card__media::after { opacity: 0; }
+
+.card--static .card__title { color: var(--ink); }
+.card--static:hover .card__title { color: var(--ink); }
+
+/* No wipe bar in the markup for these, but guard the class anyway so adding
+   one by mistake stays harmless. */
+.card--static .card__wipe { display: none; }
+
+
+/* ═══ 05 · CAPABILITIES ═══════════════════════════════════════════════════
+     An editorial list rather than a skills dashboard.
+
+     No percentage meters. A bar labelled "React 85%" is a claim the designer has
+     no way to substantiate and tells the visitor nothing actionable. What the
+     client actually wants to know is what you can be handed, and what happens
+     next — so each row is a service with a description and a deliverable list.
+
+     ── THE HOVER MUST NOT MOVE THE TEXT ───────────────────────────────────
+     This used to shift the row with `padding-left: 14px` on hover. Because the
+     row is a grid, that padding came out of the CONTENT BOX: both text columns
+     lost 14px of width, the description re-wrapped, and cards with copy close
+     to a line boundary visibly changed height mid-animation. Cards 01 and 03
+     did exactly that; 02 and 04 happened to fit and did not, which made the
+     behaviour look random.
+
+     The fix separates the two concerns:
+       · the accent rule is positioned against the row, so it does not move
+       · the text is shifted with `transform` on an inner wrapper, which is a
+         paint-time offset and cannot reflow anything
+
+     A transform does not affect layout. The text cannot re-wrap because the
+     space it occupies is unchanged — it is simply painted 14px to the right. */
+.caps { border-top: 1px solid var(--line); }
+
+.cap {
+  position: relative;
+  display: grid;
+  gap: 10px 24px;
+  padding: clamp(24px, 3.2vw, 40px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The grid cells that shift on hover. Both are grid items, so a transform on
+   them is safe and keeps their width — and therefore their line breaks —
+   exactly as laid out. */
+.cap > * {
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.cap:hover > *,
+.cap:focus-within > * { transform: translateX(14px); }
+
+/* Test hook. verify-capabilities.js cannot dispatch a real :hover, so it adds
+   this class to reproduce the hovered computed styles exactly. Production
+   markup never carries it, and with no such class present the rule is inert. */
+.cap.force-hover > * { transform: translateX(14px); }
+
+/* Reserve the shift so nothing that sits on the accent rule is obscured. */
+.cap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+}
+
+/* A vertical accent rule that grows from the bottom on hover.
+   Drawn with `scaleY` on a full-height rule, so the FINAL geometry is exactly
+   the row's own height. The earlier version transitioned `width` from a small
+   value, which meant the rule briefly appeared narrower than the row it was
+   annotating — the width animation has nothing to do with a vertical rule and
+   read as a rendering glitch. Height is the only dimension that matters here. */
+.cap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.cap:hover::before,
+.cap:focus-within::before,
+.cap.force-hover::before { transform: scaleY(1); }
+
+.cap__idx {
+  font: 400 var(--fs-micro)/1.6 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  transition:
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+.cap:hover .cap__idx,
+.cap:focus-within .cap__idx { color: var(--accent); }
+
+.cap__title {
+  font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+
+/* Fixed measure for the description. An explicit max-width means the line
+   breaking is decided once, from the column width, and is identical in the
+   resting and hovered states. */
+.cap__desc {
+  max-width: 54ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+/* The deliverable list — small mono items separated by dots. */
+.cap__delivers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (min-width: 900px) {
+  .cap {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    column-gap: 28px;
+  }
+  .cap__idx { grid-column: 1; padding-top: 0.55em; }
+  .cap__main { grid-column: 2; }
+  .cap__side { grid-column: 3; }
+}
+
+
+/* ═══ 06 · APPROACH ═══════════════════════════════════════════════════════
+   The process. Four steps, each illuminating as it scrolls into view — the
+   one piece of scroll-linked state in the site, and the clearest expression
+   of "this person has a method".
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.steps {
+  position: relative;
+  /* The step text is indented by this much, and the spine sits inside that
+     indent rather than at the list's own left edge. Everything that has to
+     align to the spine reads the same three custom properties, so the line,
+     the fill and the dots cannot drift apart when any of them is edited.
+
+     GEOMETRY
+     `.step` is a child of `.steps`, so its own box starts at
+     `--gutter-x` — the list's padding. A dot positioned with `left` is
+     therefore measured from that indented edge, while the spine is measured
+     from the list's own left edge. The dot has to subtract the gutter or it
+     lands a full gutter-width to the right of the line.
+
+     Then centre it: a 1px spine's centre is at `--spine-w / 2`, and a
+     --dot-size dot needs its left edge at (that − dot/2).
+
+     Originally the spine sat at left:8px while the dot sat at left:-22px,
+     which put the dot's centre 1px left of the line at every width — subtle,
+     persistent, and enough to make the whole timeline look misassembled. */
+  --gutter-x: 26px;
+  --spine-x: 8px;
+  --spine-w: 1px;
+  --dot-size: 7px;
+
+  padding-left: var(--gutter-x);
+}
+
+/* The spine. */
+.steps::before {
+  content: "";
+  position: absolute;
+  left: var(--spine-x);
+  top: 14px;
+  bottom: 22px;
+  width: var(--spine-w);
+  background: var(--line-2);
+}
+
+/* A fill that grows down the spine as the section scrolls. Set by main.js. */
+.steps__fill {
+  position: absolute;
+  left: var(--spine-x);
+  top: 14px;
+  width: var(--spine-w);
+  height: 0;
+  background: linear-gradient(to bottom, var(--accent-wash), var(--accent));
+  transition: height 120ms linear;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  opacity: 0.3;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+.step.is-in { opacity: 1; }
+
+/* The node on the spine — hollow, then filled when the step arrives.
+
+   Left = spine position − the list gutter (because `.step` starts inside that
+   gutter) + half the spine (to land on its centre) − half the dot. All four
+   terms read the same custom properties the spine uses, so the two cannot
+   disagree if any of them is later edited. */
+.step::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine-x) - var(--gutter-x) + (var(--spine-w) / 2) - (var(--dot-size) / 2));
+  /* Vertically centred on the first line of the step's title. 18px of padding
+     + half a 25px line ≈ 27px, nudged by the difference between the geometric
+     and optical centre of the title's x-height. Measured, not guessed. */
+  top: 27px;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--ink-4);
+  transition:
+    border-color var(--dur-slow) var(--ease-out),
+    background-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+}
+.step.is-in::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.step__idx {
+  font: 400 var(--fs-micro)/1.9 var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+}
+.step.is-in .step__idx { color: var(--accent); }
+
+.step__title {
+  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: var(--track-snug);
+}
+.step__desc {
+  margin-top: 6px;
+  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: 1.58;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+
+/* ═══ 07 · STUDIO BAND ══════════════════════════════════════════════════
+   The entrance to the standalone Studio page.
+
+   Studio is not a section of the home page — the rail answers "where am I on
+   this page", and Studio is somewhere else. Putting it in the rail made a
+   standalone page look like a scroll position, and spent one of six slots
+   linking to a destination already one click away in the header.
+
+   This band is the alternative: a real, labelled entrance with enough room to
+   say what Studio contains. It sits directly after the capabilities list,
+   because "what can they do" is exactly when a visitor asks "who are they".
+
+   Deliberately quieter than the sections either side — it is a doorway, not a
+   destination, and it should not compete with the work it sits between. */
+.studio-band__inner {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 720px;
+}
+
+.studio-band__title {
+  font-size: var(--fs-h3);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.studio-band__note {
+  max-width: 48ch;
+  font-size: var(--fs-lead);
+  line-height: 1.44;
+  letter-spacing: var(--track-snug);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* The arrow in the eyebrow sits in the accent but must not read as a section
+   number, so it is muted rather than highlighted. */
+.studio-band .eyebrow__idx { color: var(--ink-4); }
+
+/* Above 900px the note and the button sit beside the heading, so the band
+   occupies a single comfortable screen height rather than stacking into a
+   tall block that slows the page down between two heavy sections. */
+@media (min-width: 900px) {
+  .studio-band__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+    max-width: none;
+  }
+  .studio-band__inner .eyebrow { grid-column: 1 / -1; }
+  .studio-band__title { grid-column: 1; }
+  .studio-band__note { grid-column: 2; padding-top: 4px; }
+  .studio-band__inner > p:last-child { grid-column: 2; margin-top: calc(var(--space-md) * -1 + 4px); }
+}
+
+
+/* ═══ 08 · TESTIMONIALS ═══════════════════════════════════════════════════
+   A single strong quote rather than a carousel of four weak ones. A carousel
+   here would hide most of the content behind interaction, and the content is
+   the point.
+
+   These quotes are FICTIONAL demo content. Replace them in index.html.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.quote {
+  position: relative;
+  max-width: 900px;
+}
+
+.quote__mark {
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.6;
+  color: var(--accent);
+  opacity: 0.28;
+  display: block;
+  margin-bottom: var(--space-sm);
+  user-select: none;
+}
+
+.quote blockquote p {
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.34;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font: 400 var(--fs-small)/1.5 var(--font-mono);
+  color: var(--ink-3);
+}
+.quote figcaption b { color: var(--ink); font-weight: 500; }
+.quote figcaption i {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--ink-4);
+}
+
+/* A small row of secondary quotes below the primary one. */
+.quote-secondary {
+  margin-top: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+}
+.quote-secondary__item {
+  padding: clamp(24px, 3vw, 34px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.quote-secondary__item p {
+  font-size: var(--fs-body);
+  line-height: 1.56;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.quote-secondary__item footer {
+  margin-top: var(--space-sm);
+  font: 400 var(--fs-meta)/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--ink-4);
+}
+.quote-secondary__item b { color: var(--ink-3); font-weight: 500; }
+
+@media (min-width: 860px) {
+  .quote-secondary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(28px, 3.4vw, 52px);
+  }
+  .quote-secondary__item:nth-child(1) { border-top: 1px solid var(--line); }
+}
+
+
+/* ═══ 08 · CONTACT CTA ════════════════════════════════════════════════════
+   The closing statement. Large type, one action, nothing competing.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.cta-band {
+  position: relative;
+  text-align: center;
+}
+
+.cta-band__heading {
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: var(--track-tight);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* The email address, set large and clickable. Wraps to two lines on a phone
+   rather than overflowing — long-word breaking is what makes an address
+   disappear off the right edge of a 320px screen. */
+.cta-band__email {
+  display: inline-block;
+  margin-top: var(--space-md);
+  font-size: clamp(1.125rem, 2.6vw, 2rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color var(--dur-base) var(--ease-out);
+  text-underline-offset: 6px;
+}
+.cta-band__email:hover { color: var(--accent); text-decoration: underline; }
+
+.cta-band__note {
+  margin: var(--space-md) auto 0;
+  max-width: 44ch;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+
+/* ═══ 09 · FOOTER ═════════════════════════════════════════════════════════ */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(40px, 5vw, 64px) clamp(28px, 3.4vw, 40px);
+}
+
+.footer__grid {
+  display: grid;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+@media (min-width: 760px) {
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1040px) {
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+.footer__brand {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: var(--track-snug);
+  color: var(--ink);
+}
+
+.footer__note {
+  margin-top: var(--space-sm);
+  max-width: 38ch;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.footer__heading {
+  margin-bottom: var(--space-sm);
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+
+.footer__list li + li { margin-top: 10px; }
+
+.footer__list a,
+.footer__list span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  transition: color var(--dur-base) var(--ease-out);
+}
+.footer__list a:hover { color: var(--accent); }
+
+/* The standalone page you are on. Full accent — this is a strong statement,
+   and it is only ever applied to a real page, never to a Home section. */
+.footer__list a[aria-current="page"] { color: var(--accent); }
+
+/* The Home section currently in view, shown in the footer. Deliberately
+   SUBTLED to --ink, not the accent: by the time a reader reaches the footer
+   they are past the section, and a full-strength accent marker here reads as
+   "you are on this page" — which is exactly the confusion this state system
+   exists to prevent. A small accent tick marks it as "in view" without
+   claiming ownership.
+
+   At the very bottom of the page no section is in the band, so this state is
+   absent entirely — which is correct, and is why reaching the footer no longer
+   lights up Work or Approach. */
+.footer__list a[data-in-section] {
+  color: var(--ink);
+  position: relative;
+}
+.footer__list a[data-in-section]::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Keyboard focus must out-rank both states, or the ring can sit on top of the
+   accent fill and stop being visible. */
+.footer__list a:focus-visible {
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font: 400 var(--fs-meta)/1.5 var(--font-mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-4);
+}
+
+.footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.footer__legal a { min-height: 24px; display: inline-flex; align-items: center; }
+.footer__legal a:hover { color: var(--accent); }
+
+
+/* ═══ 10 · FORM ═══════════════════════════════════════════════════════════
+   Static form — no backend. It is a demonstrable, accessible form that gives
+   a mailto: link on submit, so the template works on any host with no server
+   and no third-party service. See docs/INSTALLATION.md to wire a real handler.
+   ═════════════════════════════════════════════════════════════════════════ */
+
+.form { display: grid; gap: var(--space-md); }
+
+.form__row {
+  display: grid;
+  gap: var(--space-md);
+}
+@media (min-width: 620px) {
+  .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field-group { display: grid; gap: 8px; }
+
+.field-group label {
+  font: 500 var(--fs-micro)/1 var(--font-mono);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.field-group input,
+.field-group textarea,
+.field-group select {
+  width: 100%;
+  min-height: var(--btn-height);
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  transition: border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+.field-group textarea {
+  min-height: 132px;
+  padding-block: 14px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.field-group input::placeholder,
+.field-group textarea::placeholder { color: var(--ink-4); }
+
+.field-group input:hover,
+.field-group textarea:hover,
+.field-group select:hover { border-color: var(--line-3); }
+
+.field-group input:focus,
+.field-group textarea:focus,
+.field-group select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg-inset);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+/* Required marker. */
+.field-group label .req { color: var(--accent); }
+
+/* Hint and error text. Errors are hidden until the field is validated, then
+   announced via aria-describedby. */
+.field-hint { font-size: var(--fs-meta); color: var(--ink-4); }
+.field-error {
+  font-size: var(--fs-meta);
+  color: #ff8080;
+}
+.field-error[hidden] { display: none; }
+.field-group.has-error input,
+.field-group.has-error textarea { border-color: #ff8080; }
+
+/* Success panel, revealed after submit. */
+.form-success {
+  padding: var(--space-md);
+  border: 1px solid var(--accent-edge);
+  border-radius: 12px;
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+}
+.form-success[hidden] { display: none; }
+.form-success b { font-weight: 500; }

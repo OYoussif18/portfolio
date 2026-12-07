@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#08080a"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Two nodes and the edge between them: the site's field motif, reduced. -->
+  <circle cx="21" cy="24" r="3.4" fill="#ffae2e"/>
+  <circle cx="43" cy="40" r="2.4" fill="#f4f3f1" fill-opacity="0.7"/>
+  <circle cx="26" cy="44" r="1.9" fill="#f4f3f1" fill-opacity="0.45"/>
+  <path d="M24 26.2 40.8 38.4M27.4 42.6 22.4 27.2" stroke="#ffae2e" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

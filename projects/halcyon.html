@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+
+<title>Halcyon — Rowan Vale</title>
+<meta name="description" content="A design system for a fintech platform with nine product teams and no shared vocabulary. 118 components, four themes, one set of decisions.">
+
+<!-- Replace example.com with your own domain before publishing.
+     See docs/DEPLOYMENT.md. -->
+<link rel="canonical" href="https://oyoussif18.github.io/portfolio/projects/halcyon.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rowan Vale">
+<meta property="og:title" content="Halcyon — Rowan Vale">
+<meta property="og:description" content="A design system for a fintech platform with nine product teams and no shared vocabulary. 118 components, four themes, one set of decisions.">
+<meta property="og:url" content="https://oyoussif18.github.io/portfolio/projects/halcyon.html">
+<meta property="og:image" content="https://oyoussif18.github.io/portfolio/assets/img/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rowan Vale — creative developer and interface designer">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Stylesheet order matters: tokens, then base, then components, then pages. -->
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Custom cursor: a hairline reticle. Only activates on a fine pointer — see
+     main.js, which adds .has-cursor to <html> after confirming one exists. -->
+<div class="cursor" data-cursor aria-hidden="true">
+  <div class="cursor__ring"></div>
+  <div class="cursor__dot"></div>
+  <svg class="cursor__label" viewBox="0 0 88 16" aria-hidden="true" focusable="false"><text x="44" y="11" text-anchor="middle"></text></svg>
+</div>
+
+<!-- Desktop navigation: a vertical instrument scale. Appears at 1040px and up.
+     Links are rendered by content.js from the nav array in site.config.js, so
+     adding a page means editing that array and nothing else. -->
+<aside class="rail" data-rail>
+  <a class="rail__brand" href="../index.html" aria-label="Rowan Vale — home" data-to-top-target>
+    <span>R</span><span>V</span>
+  </a>
+  <div class="rail__track" aria-hidden="true">
+    <span class="rail__fill" data-rail-fill></span>
+  </div>
+  <nav class="rail__nav" aria-label="Sections">
+    <ul data-site="nav-rail">
+      <li><a href="../index.html#work" data-rail-link="work"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Work</span></a></li>
+      <li><a href="../index.html#approach" data-rail-link="approach"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Approach</span></a></li>
+      <li><a href="../about.html" data-rail-link="about"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Studio</span></a></li>
+      <li><a href="../contact.html" data-rail-link="contact"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Contact</span></a></li>
+    </ul>
+  </nav>
+  <p class="rail__depth" aria-hidden="true"><span data-rail-depth>00</span><i>%</i></p>
+</aside>
+
+<!-- Mobile navigation. Replaces the rail below 1040px.
+     The wordmark sits in --ink with a text shadow so it stays readable against
+     bright content scrolling underneath it. -->
+<nav class="nav-mobile" aria-label="Primary">
+  <a class="nav-mobile__brand" href="../index.html">
+    <span data-site="name">Rowan Vale</span>
+    <i>Studio</i>
+  </a>
+  <button class="nav-mobile__trigger" data-index-open aria-expanded="false" aria-controls="index-sheet">
+    <span class="nav-mobile__bars" aria-hidden="true"><i></i><i></i></span>
+    <span>Index</span>
+  </button>
+</nav>
+
+<div class="index-sheet" id="index-sheet" data-index-sheet hidden>
+  <div class="index-sheet__scrim" data-index-scrim></div>
+  <nav class="index-sheet__panel" aria-label="Sections">
+    <p class="index-sheet__kicker">Index</p>
+    <ul data-site="nav-sheet">
+      <li><a href="../index.html#work"><span class="index-sheet__num">01</span><span class="index-sheet__name">Work</span></a></li>
+      <li><a href="../index.html#approach"><span class="index-sheet__num">02</span><span class="index-sheet__name">Approach</span></a></li>
+      <li><a href="../about.html"><span class="index-sheet__num">03</span><span class="index-sheet__name">Studio</span></a></li>
+      <li><a href="../contact.html"><span class="index-sheet__num">04</span><span class="index-sheet__name">Contact</span></a></li>
+    </ul>
+    <div class="index-sheet__foot">
+      <p><b data-site="name">Rowan Vale</b></p>
+      <p>Creative developer &amp; interface designer</p>
+      <p><a href="mailto:hello@rowanvale.example">hello@rowanvale.example</a></p>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CASE STUDY — HALCYON
+
+       ⚠ DEMO CONTENT. This project is fictional, written to demonstrate what
+       the template can show. Replace it with real work.
+
+       To edit: change the entry in tools/project-data.js and re-run
+       "node tools/make-pages.js". Editing this file directly works too, but
+       will be overwritten next time the generator runs.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <article class="case">
+
+    <header class="case-hero">
+      <div class="wrap">
+        <!-- A back-link, styled as a breadcrumb. It carries an explicit
+             min-height so it clears the 44px touch-target guideline — a
+             13px-tall inline link is unusable on a phone. -->
+        <p class="eyebrow" data-reveal>
+          <a class="eyebrow__back" href="../index.html#work">
+            <span aria-hidden="true">←</span> All work
+          </a>
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          <span>Design System</span>
+        </p>
+
+        <h1 class="case-hero__title" data-split>Halcyon</h1>
+
+        <p class="case-hero__summary" data-reveal data-reveal-delay="1">A design system for a fintech platform with nine product teams and no shared vocabulary. 118 components, four themes, one set of decisions.</p>
+
+        <dl class="case-meta" data-reveal data-reveal-delay="2">
+          <div class="kv">
+            <dt class="kv__k">Role</dt>
+            <dd class="kv__v">Design systems &amp; documentation</dd>
+          </div>
+          <div class="kv">
+            <dt class="kv__k">Year</dt>
+            <dd class="kv__v">2025</dd>
+          </div>
+          <div class="kv">
+            <dt class="kv__k">Duration</dt>
+            <dd class="kv__v">20 weeks (ongoing)</dd>
+          </div>
+          <div class="kv">
+            <dt class="kv__k">Context</dt>
+            <dd class="kv__v">Fintech platform, nine product teams</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- Cover image: eager, because it is above the fold and it is the first
+         thing a visitor looks for. -->
+    <figure class="figure-full" style="padding-top:0">
+      <img src="../assets/img/projects/halcyon-cover.svg"
+           alt="Halcyon design system: three layered component sheets on a measured grid, showing interface controls, text rows and a column of colour swatches."
+           width="1200" height="750" loading="eager" decoding="async">
+    </figure>
+
+    <section class="case-section">
+      <div class="wrap prose">
+        <h2 class="case-section__title" data-split>Overview</h2>
+        <p>Nine teams, four button components, three date pickers and no agreement about any of them. A previous attempt at a shared library had been abandoned after three months because migrating to it required rewriting every screen — the components shipped, but adopting them cost more than the duplication they were meant to remove.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap prose">
+        <h2 class="case-section__title" data-split>The challenge</h2>
+        <p>The failure of the first attempt was not technical, it was adoption. A system that only pays off after a full migration is a system nobody starts. So the requirement was not &quot;build 118 components&quot; — it was &quot;make the system cheaper to adopt than to ignore, from the first component&quot;.</p>
+      </div>
+    </section>
+
+
+  <figure class="figure-full">
+    <img src="../assets/img/projects/fig-system.svg"
+         alt="A token reference table showing colour, typography and spacing tokens with the components each applies to."
+         width="1600" height="560" loading="eager" decoding="async">
+    <figcaption>The token layer. Teams can adopt this alone, with no component changes at all, and see immediate consistency.</figcaption>
+  </figure>
+
+  <figure class="figure-inline">
+    <img src="../assets/img/projects/fig-detail.svg"
+         alt="A component detail crop showing a primary button in its focus state alongside two secondary variants."
+         width="1600" height="560" loading="lazy" decoding="async">
+    <figcaption>Focus state is defined on the component, not left to each consuming team to remember.</figcaption>
+  </figure>
+
+    <section class="case-section">
+      <div class="wrap prose">
+        <h2 class="case-section__title" data-split>Approach</h2>
+        <p>Everything was built so it could be adopted one piece at a time. Components are independently importable, carry no global style assumptions, and ship with a codemod for the most common hand-rolled variants. The token layer was separated from the component layer, so a team could take the colour and spacing decisions immediately and replace components over months. Documentation lives in the component file itself, so it cannot drift out of date.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap">
+        <h2 class="case-section__title" data-split>Built with</h2>
+        <ul class="tech-list">
+          <li class="tag">React</li>
+          <li class="tag">TypeScript</li>
+          <li class="tag">Storybook</li>
+          <li class="tag">Style Dictionary</li>
+          <li class="tag">Figma</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="wrap">
+        <h2 class="case-section__title" data-split>What changed</h2>
+        <div class="outcomes">
+          <div class="outcome">
+            <p class="outcome__k">Components</p>
+            <p class="outcome__v">118</p>
+            <p class="outcome__note">Each independently importable, each documented in its own source file.</p>
+          </div>
+          <div class="outcome">
+            <p class="outcome__k">Teams adopting</p>
+            <p class="outcome__v">9 / 9</p>
+            <p class="outcome__note">Adopted incrementally over two quarters, with no screen-level rewrite required.</p>
+          </div>
+          <div class="outcome">
+            <p class="outcome__k">Duplicate buttons</p>
+            <p class="outcome__v">4 → 1</p>
+            <p class="outcome__note">Measured by component name across all nine repositories.</p>
+          </div>
+        </div>
+        <p class="note prose" style="margin-top:2rem">The most useful measure was not adoption count but the codemod. Transformations that could run in CI were what got teams from &quot;interested&quot; to &quot;migrating&quot; — handbook documentation alone produced documentation nobody read.</p>
+      </div>
+    </section>
+
+    <!-- Next project. Wraps around to the first project after the last. -->
+    <a class="case-next" href="northbound.html" data-cursor-label="Next">
+      <span class="case-next__kicker"><i aria-hidden="true"></i> Next project</span>
+      <span class="case-next__title">Northbound</span>
+      <span class="case-next__cat">Interactive Website · 2024</span>
+    </a>
+
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__brand" data-site="name">Rowan Vale</p>
+        <p class="footer__note" data-site="footer-note">
+          Independent designer and developer, working with small teams on
+          interfaces that have to feel considered.
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-pages-1">
+        <p class="footer__heading" id="footer-pages-1">Pages</p>
+        <ul class="footer__list" data-site="nav-footer">
+          <li><a href="../index.html#work">Work</a></li>
+          <li><a href="../about.html">Studio</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list" data-site="social-list" data-social-variant="inline">
+          <li><a href="https://github.com/your-handle" rel="me noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Demo-content notice. Hidden automatically when showDemoNotice is set to
+         false in site.config.js. Keep it visible until every project, client and
+         testimonial is genuinely yours. -->
+    <div class="demo-notice" data-demo-notice style="margin-top:32px">
+      <span aria-hidden="true">◆</span>
+      <p>
+        <b>Demo content.</b> The person, projects, clients and testimonials in
+        this template are fictional, written to show what it can do. Replace
+        them with your own before publishing.
+      </p>
+    </div>
+
+    <div class="footer__bottom">
+      <p data-site="copyright">© 2026 Rowan Vale. All rights reserved.</p>
+      <p class="footer__legal">
+        <span data-site="location">Lisbon, Portugal</span>
+        <a href="mailto:hello@rowanvale.example" data-site="email-link">hello@rowanvale.example</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" data-to-top aria-label="Back to top of page">↑</button>
+
+<!-- site.config.js first: it defines the shared identity values.
+     content.js reads that config and writes it into the page.
+     main.js is behaviour — cursor, field, navigation, filters. -->
+<script src="../assets/js/site.config.js" defer></script>
+<script src="../assets/js/content.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

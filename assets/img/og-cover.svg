@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.75" y2="1">
+      <stop offset="0%" stop-color="#0b0b0e"/><stop offset="100%" stop-color="#121216"/>
+    </linearGradient>
+    <linearGradient id="wm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="4%" stop-color="#f2ede5"/><stop offset="40%" stop-color="#d5cfc6"/>
+      <stop offset="70%" stop-color="#9c968c"/><stop offset="100%" stop-color="#726c66"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="42%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.6"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.5">
+    <line x1="60" y1="0" x2="60" y2="630"/><line x1="180" y1="0" x2="180" y2="630"/>
+    <line x1="300" y1="0" x2="300" y2="630"/><line x1="420" y1="0" x2="420" y2="630"/>
+    <line x1="540" y1="0" x2="540" y2="630"/><line x1="660" y1="0" x2="660" y2="630"/>
+    <line x1="780" y1="0" x2="780" y2="630"/><line x1="900" y1="0" x2="900" y2="630"/>
+    <line x1="1020" y1="0" x2="1020" y2="630"/><line x1="1140" y1="0" x2="1140" y2="630"/>
+  </g>
+  <!-- connected-node field, biased right -->
+  <g>
+    <circle cx="880" cy="250" r="5" fill="#ffae2e"/>
+    <circle cx="1010" cy="196" r="3" fill="#f4f3f1" fill-opacity="0.72"/>
+    <circle cx="1042" cy="330" r="3" fill="#f4f3f1" fill-opacity="0.6"/>
+    <circle cx="906" cy="392" r="3" fill="#f4f3f1" fill-opacity="0.6"/>
+    <circle cx="800" cy="300" r="2.4" fill="#f4f3f1" fill-opacity="0.42"/>
+    <circle cx="956" cy="452" r="2.4" fill="#f4f3f1" fill-opacity="0.42"/>
+    <circle cx="1122" cy="248" r="2" fill="#f4f3f1" fill-opacity="0.3"/>
+    <path d="M884 254 1007 200M1013 199 1039 327M1040 333 909 390M906 391 884 254M907 303 953 449M883 253 802 299M1009 201 1119 249M1039 332 1100 420M906 391 866 486"
+          stroke="#ffae2e" stroke-opacity="0.34" stroke-width="1.1" fill="none"/>
+    <circle cx="880" cy="250" r="46" fill="#ffae2e" fill-opacity="0.07"/>
+  </g>
+  <!-- wordmark -->
+  <text x="80" y="392" font-family="Geist,-apple-system,Segoe UI,system-ui,sans-serif" font-size="104" font-weight="500" letter-spacing="-4.5" fill="url(#wm)">Rowan Vale</text>
+  <rect x="80" y="424" width="4" height="56" fill="#ffae2e"/>
+  <text x="104" y="462" font-family="Geist,-apple-system,Segoe UI,system-ui,sans-serif" font-size="27" fill="#a8a8b2">Creative developer &amp; interface designer</text>
+  <text x="80" y="548" font-family="ui-monospace,Menlo,monospace" font-size="15" letter-spacing="4" fill="#ffae2e">PORTFOLIO TEMPLATE</text>
+  <rect width="1200" height="630" fill="url(#vig)"/>
+</svg>

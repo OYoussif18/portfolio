@@ -1,0 +1,263 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   NOCTURNE — theme.css
+   ─────────────────────────────────────────────────────────────────────────
+   THIS IS THE ONLY FILE MOST BUYERS WILL NEED TO EDIT FOR STYLING.
+
+   Everything visual is defined here as a design token. main.css never
+   hard-codes a colour, a size or a duration — it only consumes tokens.
+   Change a value in this file and the entire site follows.
+
+   Contents
+     01 · Foundation tokens (ground, ink, rules, accent)
+     02 · Accent themes            <- change the site colour in one attribute
+     03 · Typography tokens
+     04 · Spacing & layout tokens
+     05 · Motion tokens
+     06 · Component-level tokens
+     07 · Reduced motion overrides
+
+   See docs/COLORS-AND-THEMES.md and docs/TYPOGRAPHY.md for guided walkthroughs.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ═══ 01 · FOUNDATION ════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Ground ──────────────────────────────────────────────────────────────
+     A warm near-black rather than a blue-black. The warmth is what keeps the
+     page reading as editorial instead of as a developer tool. */
+  --bg:            #08080a;
+  --bg-raised:     #0c0c0f;
+  --bg-panel:      #101014;
+  --bg-inset:      #141419;
+
+  /* ── Ink ─────────────────────────────────────────────────────────────────
+     --ink   primary text            (~18:1 on --bg)
+     --ink-2 secondary text         (~10:1)
+     --ink-3 supporting text        (~4.8:1 — passes WCAG AA for body copy)
+     --ink-4 ornamental marks ONLY. Always paired with aria-hidden="true". */
+  --ink:           #f4f3f1;
+  --ink-2:         #a8a8b2;
+  --ink-3:         #7c7c88;
+  --ink-4:         #5f5f6b;
+
+  /* ── Hairlines ───────────────────────────────────────────────────────────
+     Three weights of rule. Using them consistently is what makes a dark layout
+     feel composed rather than merely dark. */
+  --line:          rgba(255, 255, 255, 0.07);
+  --line-2:        rgba(255, 255, 255, 0.13);
+  --line-3:        rgba(255, 255, 255, 0.22);
+
+  /* ── Accent (default: "signal amber", the Nocturne signature) ────────────
+     Overridden wholesale by the theme attributes in section 02. */
+  --accent:        #ffae2e;
+  --accent-bright: #ffc76b;
+  --accent-deep:   #c97c14;
+  --accent-wash:   rgba(255, 174, 46, 0.14);
+  --accent-edge:   rgba(255, 174, 46, 0.30);
+  --accent-glow:   rgba(255, 174, 46, 0.55);
+  --on-accent:     #17120a;   /* text placed ON top of a solid accent fill */
+}
+
+/* ═══ 02 · ACCENT THEMES ═════════════════════════════════════════════════
+   Apply to <html>:
+     <html data-accent="amber">     (default)
+     <html data-accent="cobalt">
+     <html data-accent="violet">
+     <html data-accent="moss">
+     <html data-accent="rose">
+
+   The canvas field reads --accent at runtime, so the interactive background
+   recolours with the rest of the page. No JavaScript change required.
+
+   To add your own, copy one block, change the hexes, and add the name to the
+   list in docs/COLORS-AND-THEMES.md.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+[data-accent="cobalt"] {
+  --accent:        #4d9fff;
+  --accent-bright: #8ec2ff;
+  --accent-deep:   #2a6fc4;
+  --accent-wash:   rgba(77, 159, 255, 0.14);
+  --accent-edge:   rgba(77, 159, 255, 0.30);
+  --accent-glow:   rgba(77, 159, 255, 0.55);
+  --on-accent:     #04101f;
+}
+
+[data-accent="violet"] {
+  --accent:        #a78bfa;
+  --accent-bright: #c9b6ff;
+  --accent-deep:   #7c56e0;
+  --accent-wash:   rgba(167, 139, 250, 0.15);
+  --accent-edge:   rgba(167, 139, 250, 0.32);
+  --accent-glow:   rgba(167, 139, 250, 0.55);
+  --on-accent:     #120b26;
+}
+
+[data-accent="moss"] {
+  --accent:        #8fbf6a;
+  --accent-bright: #b6db99;
+  --accent-deep:   #5f8f42;
+  --accent-wash:   rgba(143, 191, 106, 0.14);
+  --accent-edge:   rgba(143, 191, 106, 0.30);
+  --accent-glow:   rgba(143, 191, 106, 0.50);
+  --on-accent:     #0d1707;
+}
+
+[data-accent="rose"] {
+  --accent:        #f2789f;
+  --accent-bright: #ffabc2;
+  --accent-deep:   #c94b74;
+  --accent-wash:   rgba(242, 120, 159, 0.14);
+  --accent-edge:   rgba(242, 120, 159, 0.30);
+  --accent-glow:   rgba(242, 120, 159, 0.55);
+  --on-accent:     #210912;
+}
+
+/* ═══ 03 · TYPOGRAPHY ══════════════════════════════════════════════════════
+   Fonts are self-hosted in assets/fonts — no third-party request, no CDN
+   dependency, no layout shift. Both faces are licensed under the SIL Open
+   Font License (see docs/CREDITS.md).
+
+   TO CHANGE THE TYPEFACE: replace the two family names below and drop your own
+   woff2 files into assets/fonts, then update the @font-face blocks in
+   main.css section 01. docs/TYPOGRAPHY.md walks through it step by step.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Fluid scale. Each step is clamp(min, preferred, max) so nothing snaps. */
+  --fs-micro:    0.625rem;                                  /* 10px — eyebrows  */
+  --fs-meta:     0.6875rem;                                 /* 11px — metadata  */
+  --fs-small:    0.8125rem;                                 /* 13px — small copy */
+  --fs-body:     clamp(0.9375rem, 0.28vw + 0.89rem, 1.0625rem);
+  --fs-lead:     clamp(1.0625rem, 0.62vw + 0.98rem, 1.3125rem);
+  --fs-h6:       clamp(1.0625rem, 0.5vw + 0.98rem, 1.25rem);
+  --fs-h5:       clamp(1.25rem, 1vw + 1.09rem, 1.625rem);
+  --fs-h4:       clamp(1.5rem, 1.6vw + 1.24rem, 2.125rem);
+  --fs-h3:       clamp(1.875rem, 2.7vw + 1.38rem, 3.125rem);
+  --fs-h2:       clamp(2.25rem, 4.6vw + 1.24rem, 4.375rem);
+  --fs-display:  clamp(3rem, 9.2vw + 0.5rem, 7.5rem);
+  --fs-wordmark: clamp(2.5rem, 5.6vw + 1rem, 4.5rem);
+
+  /* Optical tracking. Larger sizes need tighter tracking to stay composed. */
+  --track-tight: -0.045em;
+  --track-snug:  -0.028em;
+  --track-ui:    -0.012em;
+  --track-label:  0.16em;
+  --track-label-wide: 0.22em;
+
+  /* Line heights by role. */
+  --lh-display: 0.86;
+  --lh-heading: 1.06;
+  --lh-sub:     1.18;
+  --lh-body:    1.62;
+  --lh-tight:   1.44;
+
+  /* Measure caps — long lines are the fastest way to look amateur. */
+  --measure:        64ch;
+  --measure-narrow: 46ch;
+  --measure-wide:   78ch;
+}
+
+/* ═══ 04 · SPACING & LAYOUT ════════════════════════════════════════════════ */
+
+:root {
+  /* Vertical rhythm — one scale, used everywhere. */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs:  0.75rem;
+  --space-sm:  1rem;
+  --space-md:  1.5rem;
+  --space-lg:  2rem;
+  --space-xl:  3rem;
+  --space-2xl: clamp(3rem, 6vw, 5rem);
+  --space-3xl: clamp(4rem, 9vw, 8rem);
+  --space-4xl: clamp(5.5rem, 12vw, 11rem);
+
+  /* Layout */
+  --gutter:     clamp(20px, 5vw, 60px);
+  --content-w:  1280px;                    /* max content column */
+  --prose-w:    760px;                     /* long-form reading column */
+  --rail-w:     78px;                      /* desktop nav rail width */
+  --nav-h:      62px;                      /* mobile top bar height */
+
+  /* Vertical offset used when jumping to an anchor, so headings clear the
+     fixed chrome on every breakpoint. */
+  --anchor-offset: calc(var(--nav-h) + 20px);
+}
+@media (min-width: 1040px) {
+  :root { --anchor-offset: 28px; }
+}
+
+/* ═══ 05 · MOTION ══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Two curves, used everywhere. Adding a third is how a system stops being
+     a system — pick one of these unless you are easing a spring. */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);     /* decelerate — most UI   */
+  --ease-inout: cubic-bezier(0.65, 0.05, 0.36, 1);/* symmetric — looping   */
+
+  --dur-fast:   160ms;   /* colour, opacity, small transforms */
+  --dur-base:   260ms;   /* standard interaction              */
+  --dur-slow:   420ms;   /* layout shifts, panel travel       */
+  --dur-reveal: 800ms;   /* scroll entrance                   */
+  --dur-stagger: 70ms;   /* per-item delay multiplier         */
+}
+
+/* ═══ 06 · COMPONENT-LEVEL ═════════════════════════════════════════════════ */
+
+:root {
+  /* Buttons */
+  --btn-height: 44px;                      /* ≥44px = comfortable touch target */
+  --btn-pad-x:  1.5rem;
+  --btn-radius: 999px;
+
+  /* Cards & panels */
+  --card-radius:   14px;
+  --panel-radius:  18px;
+  --card-pad:      clamp(1.25rem, 2.2vw, 2rem);
+
+  /* Interactive canvas field (the "lattice") */
+  --field-link:    170px;   /* link distance in CSS px   */
+  --field-pull:    210px;   /* pointer influence radius  */
+  --field-strength: 0.30;   /* how hard the pointer pulls */
+  --field-fps:     40;      /* hard frame cap — never fight the scroll */
+
+  /* Custom cursor sizes */
+  --cursor-ring:   30px;
+  --cursor-ring-link: 48px;
+  --cursor-ring-view: 86px;
+
+  /* Media */
+  --ratio-card:   16 / 10;    /* work grid thumbnails */
+  --ratio-wide:   21 / 9;     /* case-study banners  */
+  --ratio-frame:   4 / 3;
+}
+
+/* ═══ 07 · REDUCED MOTION ══════════════════════════════════════════════════
+   Neutralises every duration so nothing slides, fades or blinks. main.css
+   additionally forces entrance animations to their final state, and main.js
+   skips the canvas field entirely. The site is fully usable either way.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-reveal: 1ms;
+    --dur-stagger: 0ms;
+  }
+}
+
+/* Optional manual override: add data-motion="off" to <html> to force the same
+   treatment from a settings link, without changing OS preferences. */
+[data-motion="off"] {
+  --dur-fast: 1ms;
+  --dur-base: 1ms;
+  --dur-slow: 1ms;
+  --dur-reveal: 1ms;
+  --dur-stagger: 0ms;
+}

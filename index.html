@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" data-accent="amber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+
+<title>Rowan Vale — Creative Developer &amp; Interface Designer</title>
+<meta name="description" content="Rowan Vale is a creative developer and interface designer building considered digital products: design systems, web applications and interactive experiences.">
+
+<!-- Canonical and social. Replace example.com with your own domain before
+     publishing — see docs/DEPLOYMENT.md. -->
+<link rel="canonical" href="https://oyoussif18.github.io/portfolio/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rowan Vale">
+<meta property="og:title" content="Rowan Vale — Creative Developer &amp; Interface Designer">
+<meta property="og:description" content="Design systems, web applications and interactive experiences, built to hold up in production.">
+<meta property="og:url" content="https://oyoussif18.github.io/portfolio/">
+<meta property="og:image" content="https://oyoussif18.github.io/portfolio/assets/img/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rowan Vale — creative developer and interface designer">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geistmono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!--
+  ── STYLESHEET ORDER MATTERS ──────────────────────────────────────────────
+  1. theme.css     design tokens — edit this to restyle the whole site
+  2. main.css      reset, typography, navigation, buttons
+  3. components.css reusable sections
+  4. pages.css     page-specific layouts + responsive refinements
+-->
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+
+<!-- Set to light-free dark by default; the class is swapped by main.js so
+     that no-JS visitors still get correct reveal behaviour. -->
+<script>document.documentElement.className += ' js';</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ═══ CURSOR ═══════════════════════════════════════════════════════════════
+     A hairline reticle: a ring that lags the pointer, a dot that tracks it.
+     Suppressed entirely on coarse pointers via CSS, so a touchscreen never
+     loses its native cursor. main.js adds .has-cursor to <html> only when it
+     confirms a fine pointer exists. -->
+<div class="cursor" data-cursor aria-hidden="true">
+  <div class="cursor__ring"></div>
+  <div class="cursor__dot"></div>
+  <svg class="cursor__label" viewBox="0 0 88 16" aria-hidden="true" focusable="false"><text x="44" y="11" text-anchor="middle"></text></svg>
+</div>
+
+
+<!-- ═══ NAVIGATION — DESKTOP RAIL ═══════════════════════════════════════════
+     A vertical instrument scale rather than a menu bar: wordmark, a track that
+     fills with scroll depth, navigation as ticks, and a live depth readout.
+
+     Links are rendered by content.js from the nav array in site.config.js.
+     The lists below are the fallback for no-JS visitors. -->
+<aside class="rail" data-rail>
+  <a class="rail__brand" href="index.html" aria-label="Rowan Vale — home" data-to-top-target>
+    <span>R</span><span>V</span>
+  </a>
+
+  <div class="rail__track" aria-hidden="true">
+    <span class="rail__fill" data-rail-fill></span>
+  </div>
+
+  <nav class="rail__nav" aria-label="Sections">
+    <ul data-site="nav-rail">
+      <li><a href="index.html#work" data-rail-link="work"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Work</span></a></li>
+      <li><a href="index.html#approach" data-rail-link="approach"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Approach</span></a></li>
+      <li><a href="about.html" data-rail-link="about"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Studio</span></a></li>
+      <li><a href="contact.html" data-rail-link="contact"><i class="rail__tick" aria-hidden="true"></i><span class="rail__label">Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <p class="rail__depth" aria-hidden="true"><span data-rail-depth>00</span><i>%</i></p>
+</aside>
+
+
+<!-- ═══ NAVIGATION — MOBILE ═════════════════════════════════════════════════
+     Replaces the rail below 1040px. The wordmark sits in --ink with a text
+     shadow so it stays readable against bright content scrolling underneath. -->
+<nav class="nav-mobile" aria-label="Primary">
+  <a class="nav-mobile__brand" href="index.html">
+    <span data-site="name">Rowan Vale</span>
+    <i>Studio</i>
+  </a>
+  <button class="nav-mobile__trigger" data-index-open aria-expanded="false" aria-controls="index-sheet">
+    <span class="nav-mobile__bars" aria-hidden="true"><i></i><i></i></span>
+    <span>Index</span>
+  </button>
+</nav>
+
+<div class="index-sheet" id="index-sheet" data-index-sheet hidden>
+  <div class="index-sheet__scrim" data-index-scrim></div>
+  <nav class="index-sheet__panel" aria-label="Sections">
+    <p class="index-sheet__kicker">Index</p>
+    <ul data-site="nav-sheet">
+      <li><a href="index.html#work"><span class="index-sheet__num">01</span><span class="index-sheet__name">Work</span></a></li>
+      <li><a href="index.html#approach"><span class="index-sheet__num">02</span><span class="index-sheet__name">Approach</span></a></li>
+      <li><a href="about.html"><span class="index-sheet__num">03</span><span class="index-sheet__name">Studio</span></a></li>
+      <li><a href="contact.html"><span class="index-sheet__num">04</span><span class="index-sheet__name">Contact</span></a></li>
+    </ul>
+    <div class="index-sheet__foot">
+      <p><b data-site="name">Rowan Vale</b></p>
+      <p>Creative developer &amp; interface designer</p>
+      <p><a href="mailto:hello@rowanvale.example">hello@rowanvale.example</a></p>
+    </div>
+  </nav>
+</div>
+
+
+<main id="main">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION
+         · the wordmark line     → also set in site.config.js (name)
+         · the role line
+         · the positioning paragraph
+         · the two CTA labels and their targets
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="top" data-section="hero">
+
+    <!-- The connected-node field. A 2D canvas rather than WebGL: it costs
+         almost nothing, survives low-end hardware and needs no fallback
+         shader. Without JavaScript this canvas stays empty and the hero still
+         reads perfectly — the grain and vignette below are pure CSS. -->
+    <canvas class="field" data-field aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+
+      <!-- Status row: availability badge + location.
+           The pulse dot is the one live element in the hero. It is frozen
+           under prefers-reduced-motion. -->
+      <p class="hero__eyebrow" data-reveal>
+        <span class="status" data-site="availability">
+          <i class="status__dot" aria-hidden="true"></i>
+          <span data-availability-label>Available for select projects</span>
+        </span>
+        <span class="meta" aria-hidden="true"><i></i><span data-site="location">Lisbon, Portugal</span></span>
+      </p>
+
+      <!-- data-split: main.js wraps each glyph to stagger it in.
+           data-caret: appends the blinking caret after the name. -->
+      <h1 class="hero__wordmark" data-split data-caret>Rowan Vale</h1>
+
+      <p class="hero__role" data-reveal data-reveal-delay="1">
+        Creative developer &amp; interface designer, building digital products
+        that have to feel considered.
+      </p>
+
+      <p class="hero__sub" data-reveal data-reveal-delay="2">
+        I work between design and engineering on interfaces where the craft is
+        the point — design systems, data-heavy applications and interactive
+        work that stays fast on real hardware.
+      </p>
+
+      <div class="btn-actions" data-reveal data-reveal-delay="3">
+        <a class="btn btn--solid" href="#work" data-cursor-label="Explore" data-magnetic>See the work</a>
+        <a class="btn btn--ghost" href="contact.html" data-cursor-label="Open" data-magnetic>Start a project</a>
+      </div>
+    </div>
+
+    <div class="hero__foot">
+      <!-- Ambient hint, revealed after load. Shown only on fine pointers. -->
+      <p class="scroll-hint">
+        <i class="status__dot" aria-hidden="true"></i>
+        Move the cursor — the field responds
+      </p>
+
+      <!-- Scroll cue. Pure CSS, hidden below 640px where space is scarce. -->
+      <p class="scroll-cue" aria-hidden="true">
+        <span>Scroll</span>
+        <i class="scroll-cue__line"></i>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CLIENT MARQUEE
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION — the group items below the marquee element.
+       These are FICTIONAL studio names for the demo. Replace them, or delete
+       the whole <section> if you have no clients to list.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section--flush" aria-label="Selected clients">
+    <div class="marquee">
+      <div class="marquee__track">
+        <!-- The group is duplicated once and the copy is aria-hidden, so a
+             screen reader hears the list once rather than twice. -->
+        <div class="marquee__group">
+          <span class="marquee__item">Northwind Analytics</span>
+          <span class="marquee__item">Cassini Labs</span>
+          <span class="marquee__item">Fold &amp; Field</span>
+          <span class="marquee__item">Meridian Health</span>
+          <span class="marquee__item">Quiet Machines</span>
+          <span class="marquee__item">Saltbox Studio</span>
+          <span class="marquee__item">Ardent Type</span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span class="marquee__item">Northwind Analytics</span>
+          <span class="marquee__item">Cassini Labs</span>
+          <span class="marquee__item">Fold &amp; Field</span>
+          <span class="marquee__item">Meridian Health</span>
+          <span class="marquee__item">Quiet Machines</span>
+          <span class="marquee__item">Saltbox Studio</span>
+          <span class="marquee__item">Ardent Type</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       WORK
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION
+         · add or remove a <article class="card"> block
+         · change the <img src> and its alt text
+         · point the link at your case study page
+         · to add a project, copy one card and change the href, title,
+           description, image and meta list
+
+       There are deliberately no category filters here.
+
+       Filters were removed on purpose. The section had five filter buttons and
+       six projects, so every filter left one or two cards — the visitor could
+       see the whole set immediately, and the filter only ever got in the way
+       by hiding work that was worth seeing. A filter earns its place by
+       organising a large set. Six projects do not need one, and a Work section
+       that greys out five of six entries on a single click reads as a
+       limitation rather than a feature.
+
+       If you add enough projects that grouping genuinely helps — roughly a
+       dozen or more — give each card a `data-category` attribute, add
+       `.filter` buttons, and write the small filtering behaviour yourself.
+       The template no longer ships that module. See
+       docs/CONTENT-EDITING.md.
+
+       NOTE ON THE THREE CASE STUDIES
+       Only the first three projects link to a full case study. The remaining
+       three are presented as work without a dedicated page. That is a
+       deliberate editorial choice: a portfolio is stronger when depth is
+       uneven and honest than when every entry is padded to the same length.
+       Adding three thin case studies to make the grid symmetrical would have
+       meant inventing detail that does not exist.
+
+       If you want all six to link somewhere, point the remaining three at
+       their live URLs, or add a short case study for each — but only if you
+       have real work to describe.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section" id="work" data-section="work">
+    <div class="wrap">
+
+      <header class="section-head">
+        <div class="section-head__row">
+          <div>
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow__idx">01</span>
+              <span class="eyebrow__rule" aria-hidden="true"></span>
+              <span>Work</span>
+            </p>
+            <h2 class="heading" data-split>Six projects,<br>each solving<br>something specific</h2>
+          </div>
+          <div>
+            <p class="note" data-reveal data-reveal-delay="1">
+              Product work, systems and interactive pieces. The first three
+              have a full case study covering the problem, the approach and
+              what changed; the rest are shown without one.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- The lead project spans both columns. A uniform three-up grid is what
+           makes a portfolio look like a category listing; the asymmetry gives
+           one project editorial weight. -->
+      <div class="work-grid">
+
+        <article class="card card--wide" data-reveal>
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/tideline-cover.svg"
+                 alt="Tideline interface: a dark observability dashboard with three metric tiles, a large area chart with a live trace, and a glowing marker at the leading edge."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">01</span>
+            <span class="card__badge">Web application</span>
+            <i class="card__wipe" aria-hidden="true"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">
+              <a class="card__link" href="projects/tideline.html" data-cursor-label="View">Tideline</a>
+            </h3>
+            <p class="card__desc">
+              An observability console for infrastructure teams drowning in
+              charts that tell them nothing. Rebuilt around a single question:
+              what changed, and when.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>React</span><i></i><span>D3</span><i></i><span>WebSocket</span><i></i><span>2025</span></p>
+              <span class="card__cta">Case study</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal data-reveal-delay="1">
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/halcyon-cover.svg"
+                 alt="Halcyon design system: three layered component sheets on a measured grid, showing interface controls, text rows and a column of colour swatches."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">02</span>
+            <span class="card__badge">Design system</span>
+            <i class="card__wipe" aria-hidden="true"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">
+              <a class="card__link" href="projects/halcyon.html" data-cursor-label="View">Halcyon</a>
+            </h3>
+            <p class="card__desc">
+              A design system for a fintech platform with nine product teams
+              and no shared vocabulary. 118 components, four themes, one set of
+              decisions.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>Storybook</span><i></i><span>React</span><i></i><span>Tokens</span><i></i><span>2025</span></p>
+              <span class="card__cta">Case study</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-reveal data-reveal-delay="1">
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/northbound-cover.svg"
+                 alt="Northbound: a large set of concentric arcs and radiating ticks on the right, balanced by a bold editorial headline and an index list on the left."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">03</span>
+            <span class="card__badge">Interactive website</span>
+            <i class="card__wipe" aria-hidden="true"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">
+              <a class="card__link" href="projects/northbound.html" data-cursor-label="View">Northbound</a>
+            </h3>
+            <p class="card__desc">
+              Wayfinding for a coastal trail network with no signage, no app and
+              a user base of mostly people over sixty. Two pages, no build step.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>SVG</span><i></i><span>Canvas</span><i></i><span>Maps</span><i></i><span>2024</span></p>
+              <span class="card__cta">Case study</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── The next three: shown without a case study ──────────────────────
+             Cards in this group are NOT links. The whole card is not a click
+             target, so there is no affordance promising a destination that does
+             not exist. `.card--static` removes the hover zoom and wipe, which
+             would otherwise suggest interactivity that isn't there. -->
+        <article class="card card--static" data-reveal>
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/sable-cover.svg"
+                 alt="Sable operations console: a dense application shell with an icon rail, a search field, and a table of items with status pills and owner avatars."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">04</span>
+            <span class="card__badge">Digital product</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Sable</h3>
+            <p class="card__desc">
+              Internal operations tooling for a logistics firm running on a
+              spreadsheet from 2014. Replaced with one console, designed
+              keyboard-first.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>TypeScript</span><i></i><span>Vue</span><i></i><span>Offline-first</span><i></i><span>2024</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--static" data-reveal data-reveal-delay="1">
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/vessel-cover.svg"
+                 alt="Vessel identity: a geometric monogram built from nested rings and a chevron, surrounded by fine radial rays, above a row of colour swatches."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">05</span>
+            <span class="card__badge">Brand experience</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Vessel</h3>
+            <p class="card__desc">
+              Identity and launch site for a ceramics studio whose work deserved
+              more care than a logo in a placeholder rectangle.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>Identity</span><i></i><span>Art direction</span><i></i><span>Web</span><i></i><span>2023</span></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--static" data-reveal>
+          <div class="card__media">
+            <img class="card__img"
+                 src="assets/img/projects/fieldnotes-cover.svg"
+                 alt="Fieldnotes: a generative particle field of connected nodes with three glowing hot spots, beside a small code panel."
+                 width="1200" height="750" loading="lazy" decoding="async">
+            <span class="card__index" aria-hidden="true">06</span>
+            <span class="card__badge">Creative development</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Fieldnotes</h3>
+            <p class="card__desc">
+              An open-source generative canvas for research papers to embed,
+              built to stay under 20KB and render identically without
+              JavaScript.
+            </p>
+            <div class="card__foot">
+              <p class="meta"><span>Canvas</span><i></i><span>Web Components</span><i></i><span>OSS</span><i></i><span>2023</span></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CAPABILITIES
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION — copy a <li class="cap"> block to add a service.
+
+       Each row is a service with its deliverables, NOT a skill bar with a
+       percentage. A meter labelled "React 85%" is a claim nobody can verify
+       and tells a client nothing about what they would actually receive.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section" id="capabilities" data-section="capabilities">
+    <div class="wrap">
+
+      <header class="section-head">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__idx">02</span>
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          <span>Capabilities</span>
+        </p>
+        <h2 class="heading" data-split>What I can be<br>handed</h2>
+        <p class="note" data-reveal data-reveal-delay="1">
+          Four ways of working, depending on what you actually need. Most
+          projects need one of these end to end rather than all four at once.
+        </p>
+      </header>
+
+      <ul class="caps">
+        <li class="cap" data-reveal>
+          <span class="cap__idx" aria-hidden="true">01</span>
+          <div class="cap__main">
+            <h3 class="cap__title">Creative development</h3>
+            <p class="cap__delivers meta">
+              <span>Interaction</span><i></i><span>Motion</span><i></i><span>Generative</span>
+            </p>
+          </div>
+          <div class="cap__side">
+            <p class="cap__desc">
+              The part of a front end where the craft is visible. Scroll-linked
+              sequences, canvas work, WebGL when it genuinely earns its place,
+              and the interaction detail that makes an interface feel alive
+              rather than merely functional.
+            </p>
+          </div>
+        </li>
+
+        <li class="cap" data-reveal data-reveal-delay="1">
+          <span class="cap__idx" aria-hidden="true">02</span>
+          <div class="cap__main">
+            <h3 class="cap__title">Interface design</h3>
+            <p class="cap__delivers meta">
+              <span>UX</span><i></i><span>UI</span><i></i><span>Prototyping</span>
+            </p>
+          </div>
+          <div class="cap__side">
+            <p class="cap__desc">
+              Screens designed for the constraints they will actually run in —
+              real content lengths, real error states, real small screens. A
+              Figma file that survives contact with engineering.
+            </p>
+          </div>
+        </li>
+
+        <li class="cap" data-reveal data-reveal-delay="2">
+          <span class="cap__idx" aria-hidden="true">03</span>
+          <div class="cap__main">
+            <h3 class="cap__title">Design systems</h3>
+            <p class="cap__delivers meta">
+              <span>Tokens</span><i></i><span>Components</span><i></i><span>Docs</span>
+            </p>
+          </div>
+          <div class="cap__side">
+            <p class="cap__desc">
+              Token architecture, component libraries and the documentation
+              that keeps them used. Built so a team can adopt it incrementally
+              rather than in one high-risk migration.
+            </p>
+          </div>
+        </li>
+
+        <li class="cap" data-reveal data-reveal-delay="3">
+          <span class="cap__idx" aria-hidden="true">04</span>
+          <div class="cap__main">
+            <h3 class="cap__title">Frontend engineering</h3>
+            <p class="cap__delivers meta">
+              <span>Architecture</span><i></i><span>Performance</span><i></i><span>A11y</span>
+            </p>
+          </div>
+          <div class="cap__side">
+            <p class="cap__desc">
+              Production React and TypeScript, with accessibility treated as a
+              requirement rather than a phase. Core Web Vitals as an acceptance
+              criterion, measured on real hardware rather than assumed.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       STUDIO — ENTRY POINT
+       ───────────────────────────────────────────────────────────────────────
+       WHY THIS IS HERE AND NOT IN THE NAVIGATION
+
+       Studio is the About page. It is a standalone page, and it is NOT a
+       section of this one — so it has no place in the section rail, which
+       answers "where am I on THIS page".
+
+       Putting it in the rail anyway is what the original did, and it was wrong
+       twice over: it made a page look like a scroll position, and it used up
+       one of six rail slots to advertise a destination that sits a click away
+       in the header.
+
+       So it gets its own band instead — a real entrance with room to explain
+       what Studio actually contains, placed where a visitor who has just read
+       the capabilities list naturally wants to know who is behind them.
+
+       EDIT THIS SECTION — the heading, the paragraph and the link label.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section studio-band" data-section="studio">
+    <div class="wrap">
+      <div class="studio-band__inner">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__idx" aria-hidden="true">→</span>
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          <span>Studio</span>
+        </p>
+
+        <h2 class="studio-band__title" data-split>Who is<br>doing it</h2>
+
+        <p class="studio-band__note" data-reveal data-reveal-delay="1" data-site="studio-teaser">
+          Ten years of practice, the method behind it, and the tools it comes
+          down to.
+        </p>
+
+        <p data-reveal data-reveal-delay="2">
+          <a class="btn btn--ghost" href="about.html" data-cursor-label="Open" data-magnetic>
+            Open the Studio page
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       APPROACH
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION — copy a <li class="step"> block to add a stage.
+       Steps illuminate as they scroll into view; the spine fills behind them.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section" id="approach" data-section="approach">
+    <div class="wrap">
+      <div class="split-2">
+
+        <div>
+          <p class="eyebrow" data-reveal>
+            <span class="eyebrow__idx">03</span>
+            <span class="eyebrow__rule" aria-hidden="true"></span>
+            <span>Approach</span>
+          </p>
+          <h2 class="heading" data-split>How the<br>work gets<br>made</h2>
+          <p class="note" data-reveal data-reveal-delay="1">
+            Four stages, and the order matters more than the timeline. The point
+            of the second stage is to find the problem that is actually worth
+            solving, before anyone commits to solving the wrong one.
+          </p>
+        </div>
+
+        <ol class="steps" data-reveal>
+          <span class="steps__fill" data-spine aria-hidden="true"></span>
+
+          <li class="step" data-step>
+            <span class="step__idx" aria-hidden="true">01</span>
+            <div>
+              <h3 class="step__title">Frame</h3>
+              <p class="step__desc">
+                Understand what is being built and who it is for, until the
+                actual problem is clear enough to state in one sentence. If that
+                sentence is hard to write, the project is not ready.
+              </p>
+            </div>
+          </li>
+
+          <li class="step" data-step>
+            <span class="step__idx" aria-hidden="true">02</span>
+            <div>
+              <h3 class="step__title">Shape</h3>
+              <p class="step__desc">
+                Work in the medium the thing will live in. Prototype the
+                interaction before designing the screen, because a transition
+                that feels wrong cannot be fixed in a static layout.
+              </p>
+            </div>
+          </li>
+
+          <li class="step" data-step>
+            <span class="step__idx" aria-hidden="true">03</span>
+            <div>
+              <h3 class="step__title">Build</h3>
+              <p class="step__desc">
+                Ship in slices that are usable, not in one large reveal at the
+                end. Accessibility and performance are part of the definition of
+                done, not a phase that follows it.
+              </p>
+            </div>
+          </li>
+
+          <li class="step" data-step>
+            <span class="step__idx" aria-hidden="true">04</span>
+            <div>
+              <h3 class="step__title">Refine</h3>
+              <p class="step__desc">
+                Measure on real devices and watch real users, then remove. The
+                last ten percent of an interface is usually subtraction rather
+                than addition.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       TESTIMONIALS
+       ───────────────────────────────────────────────────────────────────────
+       EDIT THIS SECTION.
+
+       ⚠ ALL QUOTES BELOW ARE FICTIONAL DEMO CONTENT written for this template.
+       They are not real people or real companies. Replace every one before
+       publishing, or delete the section.
+
+       One strong quote beats four weak ones — a carousel would hide most of
+       the content behind an interaction, and the content is the point.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section" id="testimonials" data-section="testimonials">
+    <div class="wrap">
+
+      <header class="section-head">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__idx">04</span>
+          <span class="eyebrow__rule" aria-hidden="true"></span>
+          <span>Kind words</span>
+        </p>
+      </header>
+
+      <figure class="quote" data-reveal>
+        <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+        <blockquote>
+          <p>
+            Rowan took a tool our engineers had hated for two years and made it
+            feel inevitable. The hard part was never the interface — it was
+            convincing us the interface was the thing worth fixing.
+          </p>
+        </blockquote>
+        <figcaption>
+          <b>Placeholder Name</b>
+          <i aria-hidden="true"></i>
+          <span>Head of Product, fictional company</span>
+        </figcaption>
+      </figure>
+
+      <!-- Three shorter quotes. The first item carries the top border on
+           desktop so the row reads as a set rather than a stray list. -->
+      <div class="quote-secondary" data-reveal data-reveal-delay="1">
+        <blockquote class="quote-secondary__item">
+          <p>&ldquo;Rare to find someone who will argue with the design brief. The result was better for it.&rdquo;</p>
+          <footer><b>Placeholder Name</b> · Founder, fictional company</footer>
+        </blockquote>
+        <blockquote class="quote-secondary__item">
+          <p>&ldquo;Shipped in six weeks and it has not needed a hotfix since. That is the whole review.&rdquo;</p>
+          <footer><b>Placeholder Name</b> · CTO, fictional company</footer>
+        </blockquote>
+        <blockquote class="quote-secondary__item">
+          <p>&ldquo;The documentation is genuinely good. Our other vendors sent us a Figma file and left.&rdquo;</p>
+          <footer><b>Placeholder Name</b> · Design lead, fictional company</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       CONTACT CTA
+       ───────────────────────────────────────────────────────────────────────
+       The address comes from site.config.js. The link is a real mailto: and
+       breaks across lines on narrow screens rather than overflowing.
+       ═════════════════════════════════════════════════════════════════════ -->
+  <section class="section cta-band" id="contact" data-section="contact">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--center" data-reveal>
+        <span class="eyebrow__idx">05</span>
+        <span class="eyebrow__rule" aria-hidden="true"></span>
+        <span>Contact</span>
+      </p>
+
+      <h2 class="cta-band__heading" data-split>Have something<br>worth building?</h2>
+
+      <p data-reveal data-reveal-delay="1">
+        <a class="cta-band__email" href="mailto:hello@rowanvale.example" data-site="email-link">hello@rowanvale.example</a>
+      </p>
+
+      <p class="cta-band__note" data-reveal data-reveal-delay="2">
+        Currently taking on two or three projects at a time. Tell me what you are
+        building and where it is stuck — that is usually enough to start.
+      </p>
+
+      <div class="btn-actions" style="justify-content:center" data-reveal data-reveal-delay="3">
+        <a class="btn btn--solid" href="contact.html" data-cursor-label="Open" data-magnetic>Full contact details</a>
+        <a class="btn btn--ghost" href="mailto:hello@rowanvale.example?subject=Project%20enquiry" data-cursor-label="Write" data-magnetic>Write directly</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════════════════════
+     Navigation and social links are rendered from site.config.js by
+     content.js, so this block needs no editing when you add a page. -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+
+      <div>
+        <p class="footer__brand" data-site="name">Rowan Vale</p>
+        <p class="footer__note" data-site="footer-note">
+          Independent designer and developer, working with small teams on
+          interfaces that have to feel considered.
+        </p>
+      </div>
+
+      <nav aria-labelledby="footer-pages">
+        <p class="footer__heading" id="footer-pages">Pages</p>
+        <ul class="footer__list" data-site="nav-footer">
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="about.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list" data-site="social-list" data-social-variant="inline">
+          <li><a href="https://github.com/your-handle" rel="me noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Demo-content notice. Hidden automatically when you set
+         showDemoNotice to false in site.config.js. Keep it visible until every
+         project, client and testimonial is genuinely yours. -->
+    <div class="demo-notice" data-demo-notice style="margin-top:32px">
+      <span aria-hidden="true">◆</span>
+      <p>
+        <b>Demo content.</b> The person, projects, clients and testimonials in
+        this template are fictional, written to show what it can do. Replace
+        them with your own before publishing.
+      </p>
+    </div>
+
+    <div class="footer__bottom">
+      <p data-site="copyright">© 2026 Rowan Vale. All rights reserved.</p>
+      <p class="footer__legal">
+        <span data-site="location">Lisbon, Portugal</span>
+        <a href="mailto:hello@rowanvale.example" data-site="email-link">hello@rowanvale.example</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top. Appears past one viewport of scroll. -->
+<button class="to-top" data-to-top aria-label="Back to top of page">↑</button>
+
+
+<!--
+  ── SCRIPTS ────────────────────────────────────────────────────────────────
+  site.config.js  loads first: it defines the shared identity values.
+  content.js      reads that config and writes it into the page.
+  main.js         behaviour — cursor, field, navigation, filters.
+
+  All three use `defer`, so they download in parallel and execute in order
+  after the document is parsed. Total weight is roughly 160 KB including two
+  font files; there is no framework and no build step.
+-->
+<script src="assets/js/site.config.js" defer></script>
+<script src="assets/js/content.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
